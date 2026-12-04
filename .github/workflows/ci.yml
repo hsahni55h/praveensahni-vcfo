@@ -1,14 +1,10 @@
 name: CI
 
+# Reusable: called by deploy.yml so deploys only happen after CI passes.
+# Can also be run by hand from the Actions tab.
 on:
-  pull_request:
-  push:
-    branches: [main]
-
-# Cancel an older run of the same branch/PR when a newer commit arrives.
-concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read
