@@ -9,6 +9,7 @@ The full plan, decisions and delivery steps are in [docs/PLAN.md](docs/PLAN.md).
 - Node.js 22 or newer (see `.nvmrc`)
 - [pnpm](https://pnpm.io/installation)
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) (Python tooling for git hooks and scripts)
+- [gitleaks](https://github.com/gitleaks/gitleaks#installing) (secret scanning in the pre-commit hook; `brew install gitleaks`)
 
 ## Getting started
 
