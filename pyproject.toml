@@ -1,0 +1,14 @@
+[project]
+name = "praveensahni-vcfo-tooling"
+version = "0.0.0"
+description = "Python tooling for the praveensahni-vcfo repo (git hooks and helper scripts). The website itself is Next.js; see package.json."
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.0",
+]
+
+[tool.uv]
+package = false
