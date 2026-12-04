@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@content/site";
+import { env } from "@/config/env";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Praveen Sahni | Virtual CFO",
-  description: "Virtual CFO services for growing businesses.",
+  metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
+  title: siteConfig.title,
+  description: siteConfig.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

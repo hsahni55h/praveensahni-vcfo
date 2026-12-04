@@ -5,7 +5,10 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: { "@": path.resolve(import.meta.dirname, "src") },
+    alias: {
+      "@content": path.resolve(import.meta.dirname, "content"),
+      "@": path.resolve(import.meta.dirname, "src"),
+    },
   },
   test: {
     environment: "jsdom",
