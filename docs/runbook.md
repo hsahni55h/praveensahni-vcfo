@@ -42,6 +42,14 @@ Currently `https://praveensahni-vcfo.vercel.app`. When a custom domain is connec
 - `PRODUCTION_URL` and `environment.url` in `.github/workflows/deploy.yml`
 - `NEXT_PUBLIC_SITE_URL` (Vercel production environment variables)
 
+## Before launch checklist
+
+- Search engines are blocked on purpose (`ALLOW_INDEXING` defaults to false). At launch, set `ALLOW_INDEXING=true` in the Vercel Production environment variables and redeploy.
+- Fill in the real email, WhatsApp number and booking link in `content/site.ts`.
+- Replace all draft copy in `content/` with text reviewed by Praveen.
+- Check the ICAI rules for what a Chartered Accountant's website may say. Get this confirmed before going live.
+- Decide on the hosting plan (Vercel Hobby is non-commercial) and connect the custom domain.
+
 ## Roll back a bad release
 
 Fastest, from the Vercel dashboard:

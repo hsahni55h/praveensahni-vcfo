@@ -9,6 +9,14 @@ const envSchema = z.object({
     (value) => (value === "" ? undefined : value),
     z.url().default("http://localhost:3000"),
   ),
+  // Keep search engines out until launch. Set to "true" in production at launch.
+  ALLOW_INDEXING: z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z
+      .enum(["true", "false"])
+      .default("false")
+      .transform((value) => value === "true"),
+  ),
   // Used from Step 5 (contact flow). Optional until then.
   RESEND_API_KEY: optional(z.string().min(1)),
   CONTACT_TO_EMAIL: optional(z.email()),

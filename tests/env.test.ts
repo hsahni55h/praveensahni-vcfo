@@ -12,6 +12,12 @@ describe("parseEnv", () => {
     expect(env.NEXT_PUBLIC_SITE_URL).toBe("http://localhost:3000");
   });
 
+  it("keeps indexing off unless explicitly enabled", () => {
+    expect(parseEnv({}).ALLOW_INDEXING).toBe(false);
+    expect(parseEnv({ ALLOW_INDEXING: "true" }).ALLOW_INDEXING).toBe(true);
+    expect(() => parseEnv({ ALLOW_INDEXING: "yes" })).toThrow(/ALLOW_INDEXING/);
+  });
+
   it("rejects an invalid site URL with a readable message", () => {
     expect(() => parseEnv({ NEXT_PUBLIC_SITE_URL: "not-a-url" })).toThrow(/NEXT_PUBLIC_SITE_URL/);
   });

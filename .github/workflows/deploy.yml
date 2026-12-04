@@ -109,6 +109,8 @@ jobs:
         run: pnpm dlx vercel@${{ env.VERCEL_CLI_VERSION }} pull --yes --environment=production --token="$VERCEL_TOKEN"
 
       - name: Build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ env.PRODUCTION_URL }}
         run: pnpm dlx vercel@${{ env.VERCEL_CLI_VERSION }} build --prod --token="$VERCEL_TOKEN"
 
       - name: Deploy

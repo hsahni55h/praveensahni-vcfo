@@ -13,6 +13,8 @@ repos:
       - id: check-added-large-files
         args: ["--maxkb=500"]
       - id: check-yaml
+        # pnpm 12 lockfiles hold two documents (pnpm's own pin, then the lockfile).
+        args: [--allow-multiple-documents]
       - id: check-json
         exclude: ^tsconfig\.json$
       - id: end-of-file-fixer
