@@ -13,23 +13,24 @@ It should explain the services, build trust, and make it easy for a prospect to 
 
 ## 2. Decisions
 
-| Area | Decision |
-|---|---|
-| Framework | Next.js (latest stable, App Router), TypeScript strict |
-| JS package manager | pnpm |
-| Python tooling | uv (pre-commit, helper scripts). No Python backend for now. |
-| Styling | Tailwind CSS + shadcn/ui |
-| Content | MDX/Markdown in `content/`, validated with Zod |
-| Contact form | Server Action + Zod + Resend (email) + Cloudflare Turnstile (spam) |
-| Booking | Cal.com or Calendly embed, IST availability, WhatsApp button |
-| Analytics | Plausible or Vercel Analytics (privacy friendly, no cookie banner) |
-| Tests | Vitest + Testing Library (unit/component), Playwright + axe (e2e, a11y) |
-| Quality | ESLint, Prettier, `tsc --noEmit`, Lighthouse CI |
-| Git hygiene | pre-commit (via uv), gitleaks, Conventional Commits |
-| Source control | GitHub, trunk-based, PRs into `main`, branch protection |
-| Hosting | Vercel, free `*.vercel.app` URL first, custom domain at launch |
+| Area               | Decision                                                                |
+| ------------------ | ----------------------------------------------------------------------- |
+| Framework          | Next.js (latest stable, App Router), TypeScript strict                  |
+| JS package manager | pnpm                                                                    |
+| Python tooling     | uv (pre-commit, helper scripts). No Python backend for now.             |
+| Styling            | Tailwind CSS + shadcn/ui                                                |
+| Content            | MDX/Markdown in `content/`, validated with Zod                          |
+| Contact form       | Server Action + Zod + Resend (email) + Cloudflare Turnstile (spam)      |
+| Booking            | Cal.com or Calendly embed, IST availability, WhatsApp button            |
+| Analytics          | Plausible or Vercel Analytics (privacy friendly, no cookie banner)      |
+| Tests              | Vitest + Testing Library (unit/component), Playwright + axe (e2e, a11y) |
+| Quality            | ESLint, Prettier, `tsc --noEmit`, Lighthouse CI                         |
+| Git hygiene        | pre-commit (via uv), gitleaks, Conventional Commits                     |
+| Source control     | GitHub, trunk-based, PRs into `main`, branch protection                 |
+| Hosting            | Vercel, free `*.vercel.app` URL first, custom domain at launch          |
 
 Open items:
+
 - Domain: not purchased yet. Needed before Step 7.
 - Vercel Hobby is for non-commercial use. Move to Pro or another host (e.g. Cloudflare Pages) at launch. Check current terms.
 - Booking details: calendar provider, meeting medium (Meet/Zoom/phone), working hours, public email and WhatsApp number.
@@ -83,6 +84,7 @@ praveensahni-vcfo/
 `next build`; Playwright against the built app; Lighthouse CI; dependency audit. All must pass to merge.
 
 **Deploy (`deploy.yml`), driven from GitHub Actions so CI is a hard gate:**
+
 - PR opened or updated: preview deployment, URL posted on the PR.
 - Merge to `main`: production deploy, then a smoke test against the live URL.
 - Rollback: redeploy the previous Vercel build, documented in `docs/runbook.md`.
