@@ -16,14 +16,49 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: "Services", current: "page" })).toBeInTheDocument();
   });
 
-  it("opens and closes the mobile menu", async () => {
+  it("opens the Services dropdown from the keyboard and closes it on Escape", async () => {
+    const user = userEvent.setup();
+    render(<Header />);
+    const toggle = screen.getByRole("button", { name: "Services menu" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+    toggle.focus();
+    await user.keyboard("{Enter}");
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("link", { name: /^virtual cfo/i })).toHaveAttribute(
+      "href",
+      "/services#virtual-cfo",
+    );
+    expect(screen.getByRole("link", { name: /^ca services/i })).toHaveAttribute(
+      "href",
+      "/services#ca-services",
+    );
+
+    await user.keyboard("{Escape}");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveFocus();
+  });
+
+  it("opens the Services dropdown on hover", async () => {
+    const user = userEvent.setup();
+    render(<Header />);
+    await user.hover(screen.getByRole("link", { name: "Services", current: "page" }));
+    expect(screen.getByRole("button", { name: "Services menu" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+  });
+
+  it("opens and closes the mobile menu, including the service anchors", async () => {
     const user = userEvent.setup();
     render(<Header />);
     const toggle = screen.getByRole("button", { name: "Menu" });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     await user.click(toggle);
     expect(screen.getByRole("button", { name: "Close" })).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("navigation", { name: "Mobile" })).toBeInTheDocument();
+    const mobile = screen.getByRole("navigation", { name: "Mobile" });
+    expect(mobile).toHaveTextContent("Virtual CFO");
+    expect(mobile).toHaveTextContent("CA services");
   });
 
   it("closes the mobile menu on Escape", async () => {
@@ -37,7 +72,7 @@ describe("Header", () => {
 
   it("uses the small button size for the header call to action", () => {
     render(<Header />);
-    const cta = screen.getByRole("link", { name: "Book a call" });
+    const cta = screen.getByRole("link", { name: siteConfig.cta.label });
     expect(cta).toHaveClass("px-5", "py-2");
     expect(cta).not.toHaveClass("px-6");
   });

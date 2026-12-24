@@ -2,22 +2,50 @@ import { industries } from "@content/profile";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-export function Industries() {
+type Props = {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  /** "band": dark band with names only. "detailed": light grid with one line each. */
+  variant?: "band" | "detailed";
+};
+
+export function Industries({ eyebrow, title, description, variant = "band" }: Props) {
+  if (variant === "detailed") {
+    return (
+      <section className="py-20 sm:py-24">
+        <Container>
+          <SectionHeading eyebrow={eyebrow} title={title} description={description} />
+          <ul className="border-line bg-line mt-12 grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-3">
+            {industries.map((industry) => (
+              <li key={industry.name} className="bg-white p-7">
+                <h3 className="text-lg font-semibold">{industry.name}</h3>
+                <p className="text-muted mt-2 text-sm leading-relaxed">{industry.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+    );
+  }
+
   return (
-    <section className="bg-surface py-20">
+    <section className="bg-brand on-dark py-20 sm:py-24">
       <Container>
-        <SectionHeading
-          eyebrow="Experience"
-          title="Built on years inside manufacturing businesses"
-          description="Finance looks different on a shop floor than in a spreadsheet. These are the industries Praveen has worked in."
-        />
-        <ul className="mt-10 flex flex-wrap gap-3">
-          {industries.map((industry) => (
+        <SectionHeading eyebrow={eyebrow} title={title} description={description} tone="dark" />
+        <ul className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3">
+          {industries.map((industry, index) => (
             <li
-              key={industry}
-              className="border-line text-ink rounded-full border bg-white px-5 py-2 text-sm font-medium"
+              key={industry.name}
+              className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 px-5 py-5"
             >
-              {industry}
+              <span
+                className="text-accent-bright font-serif text-2xl font-semibold"
+                aria-hidden="true"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="font-medium text-white">{industry.name}</span>
             </li>
           ))}
         </ul>

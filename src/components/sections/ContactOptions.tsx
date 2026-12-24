@@ -1,39 +1,75 @@
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import type { LucideIcon } from "lucide-react";
+import { CalendarCheck, Mail, MessageCircle, Phone } from "lucide-react";
+import { placeholders } from "@content/pages";
 
 type Props = {
   email?: string;
   whatsapp?: string;
+  phone?: string;
   bookingUrl?: string;
 };
 
-/** Shows only the contact routes that have been configured. Never invents any. */
-export function ContactOptions({ email, whatsapp, bookingUrl }: Props) {
-  const hasAny = Boolean(email || whatsapp || bookingUrl);
+type Channel = {
+  icon: LucideIcon;
+  title: string;
+  text: string;
+  link?: { href: string; label: string };
+};
 
-  if (!hasAny) {
-    return (
-      <div className="border-line bg-surface rounded-2xl border p-8">
-        <h2 className="text-lg font-semibold">Booking opens soon</h2>
-        <p className="text-muted mt-2">
-          Contact details and online booking are being set up. Please check back shortly.
-        </p>
-      </div>
-    );
-  }
+/** Contact channels as cards. Unconfigured routes show "coming soon"; nothing is invented. */
+export function ContactOptions({ email, whatsapp, phone, bookingUrl }: Props) {
+  const channels: Channel[] = [
+    {
+      icon: MessageCircle,
+      title: "WhatsApp",
+      text: "Quickest for a first message.",
+      link: whatsapp
+        ? { href: `https://wa.me/${whatsapp}`, label: "Message on WhatsApp" }
+        : undefined,
+    },
+    {
+      icon: Mail,
+      title: "Email",
+      text: "For documents and detailed questions.",
+      link: email ? { href: `mailto:${email}`, label: `Email ${email}` } : undefined,
+    },
+    {
+      icon: Phone,
+      title: "Phone",
+      text: "During working hours (IST).",
+      link: phone
+        ? { href: `tel:${phone.replace(/[^+\d]/g, "")}`, label: `Call ${phone}` }
+        : undefined,
+    },
+    {
+      icon: CalendarCheck,
+      title: "Book a call",
+      text: "Pick a time that suits you.",
+      link: bookingUrl ? { href: bookingUrl, label: "Book an intro call" } : undefined,
+    },
+  ];
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-      {bookingUrl ? <ButtonLink href={bookingUrl}>Book an intro call</ButtonLink> : null}
-      {whatsapp ? (
-        <ButtonLink href={`https://wa.me/${whatsapp}`} variant="secondary">
-          Message on WhatsApp
-        </ButtonLink>
-      ) : null}
-      {email ? (
-        <ButtonLink href={`mailto:${email}`} variant="secondary">
-          Email {email}
-        </ButtonLink>
-      ) : null}
-    </div>
+    <ul className="grid gap-4 sm:grid-cols-2">
+      {channels.map(({ icon: ChannelIcon, title, text, link }) => (
+        <li key={title} className="border-line rounded-2xl border bg-white p-6">
+          <span className="bg-accent-soft text-accent flex h-11 w-11 items-center justify-center rounded-xl">
+            <ChannelIcon aria-hidden="true" className="h-5 w-5" />
+          </span>
+          <h3 className="mt-4 font-semibold">{title}</h3>
+          <p className="text-muted mt-1 text-sm">{text}</p>
+          {link ? (
+            <a
+              href={link.href}
+              className="text-accent hover:text-ink mt-3 inline-block text-sm font-semibold underline underline-offset-4"
+            >
+              {link.label}
+            </a>
+          ) : (
+            <p className="text-muted mt-3 text-sm italic">{placeholders.details}</p>
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }

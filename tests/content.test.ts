@@ -1,5 +1,6 @@
-import { industries, credentials } from "@content/profile";
-import { services } from "@content/services";
+import { faqs, featuredFaqs } from "@content/faq";
+import { credentials, industries } from "@content/profile";
+import { serviceTracks, services } from "@content/services";
 import { siteConfig } from "@content/site";
 import { describe, expect, it } from "vitest";
 
@@ -13,14 +14,41 @@ describe("content", () => {
     }
   });
 
-  it("uses internal absolute paths for navigation", () => {
-    for (const item of siteConfig.nav) {
-      expect(item.href.startsWith("/")).toBe(true);
+  it("has both practice tracks, Virtual CFO first, each with services", () => {
+    expect(serviceTracks.map((track) => track.id)).toEqual(["virtual-cfo", "ca-services"]);
+    for (const track of serviceTracks) {
+      expect(track.services.length).toBeGreaterThanOrEqual(4);
     }
   });
 
-  it("has profile facts filled in", () => {
-    expect(credentials.length).toBe(3);
-    expect(industries.length).toBeGreaterThan(0);
+  it("links the Services dropdown to the track anchors", () => {
+    const servicesItem = siteConfig.nav.find((item) => item.href === "/services");
+    const anchors =
+      (servicesItem && "children" in servicesItem ? servicesItem.children : undefined) ?? [];
+    expect(anchors.map((child) => child.href)).toEqual(
+      serviceTracks.map((track) => `/services#${track.id}`),
+    );
+  });
+
+  it("uses internal absolute paths for navigation and routes", () => {
+    for (const item of siteConfig.nav) {
+      expect(item.href.startsWith("/")).toBe(true);
+    }
+    for (const route of siteConfig.routes) {
+      expect(route.startsWith("/")).toBe(true);
+    }
+  });
+
+  it("does not ship invented contact details", () => {
+    for (const value of Object.values(siteConfig.contact)) {
+      expect(value).toBeUndefined();
+    }
+  });
+
+  it("has profile facts and FAQs filled in", () => {
+    expect(credentials.length).toBe(4);
+    expect(industries.length).toBe(6);
+    expect(featuredFaqs.length).toBe(4);
+    expect(faqs.length).toBeGreaterThan(featuredFaqs.length);
   });
 });

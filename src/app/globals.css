@@ -1,22 +1,31 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
 
 /* Design tokens. Change colours and fonts here; components use these names. */
 @theme {
   --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
 
-  --color-ink: #0f172a;
+  --color-ink: #0b1424;
   --color-muted: #475569;
-  --color-line: #e2e8f0;
-  --color-surface: #f6f8fb;
-  --color-brand: #14396b;
-  --color-brand-dark: #0d2848;
-  --color-accent: #0e7c66;
-  --color-accent-soft: #e6f4f0;
+  --color-line: #e3e8ef;
+  --color-surface: #f5f7fa;
+  /* Deep navy for brand elements; night for full-width dark bands. */
+  --color-brand: #0b2545;
+  --color-brand-dark: #081b34;
+  --color-night: #07142a;
+  /* Teal for text and buttons on white; mint for highlights on dark bands. */
+  --color-accent: #0f766e;
+  --color-accent-dark: #0b5d57;
+  --color-accent-bright: #5eead4;
+  --color-accent-soft: #e6f5f2;
+  --color-whatsapp: #128c7e;
 }
 
 html {
   color-scheme: light;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -26,12 +35,33 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* In the base layer so utilities such as font-sans can still override them. */
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+  }
+
+  /* Keep anchored sections clear of the sticky header. */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
+.on-dark :focus-visible {
+  outline-color: var(--color-accent-bright);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   * {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;

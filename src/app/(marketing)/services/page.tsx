@@ -1,61 +1,40 @@
 import type { Metadata } from "next";
-import { services } from "@content/services";
+import Link from "next/link";
+import { servicesCopy } from "@content/pages";
+import { serviceTracks } from "@content/services";
 import { CallToAction } from "@/components/sections/CallToAction";
-import { Container } from "@/components/layout/Container";
+import { PageHeader } from "@/components/sections/PageHeader";
+import { ServiceTrackSection } from "@/components/sections/ServiceTrackSection";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Financial planning, reporting, cash flow, costing, funding and controls for growing businesses.",
+    "Virtual CFO services (planning, MIS, cash flow, costing, funding, controls) and CA services (income tax, GST, audit, ROC compliance, bookkeeping, certifications).",
 };
 
 export default function ServicesPage() {
   return (
     <>
-      <section className="from-surface bg-gradient-to-b to-white">
-        <Container className="py-16 sm:py-20">
-          <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-            Services
-          </h1>
-          <p className="text-muted mt-5 max-w-2xl text-lg">
-            Take one service or a broader CFO role. The scope is agreed up front, and reviewed as
-            your business grows.
-          </p>
-        </Container>
-      </section>
-
-      <section className="pb-20">
-        <Container>
-          <ul className="divide-line divide-y">
-            {services.map((service) => (
-              <li
-                key={service.slug}
-                id={service.slug}
-                className="grid scroll-mt-24 gap-6 py-10 md:grid-cols-3"
-              >
-                <div className="md:col-span-1">
-                  <h2 className="text-xl font-semibold">{service.title}</h2>
-                </div>
-                <div className="md:col-span-2">
-                  <p className="text-lg">{service.summary}</p>
-                  <ul className="text-muted mt-4 space-y-2">
-                    {service.points.map((point) => (
-                      <li key={point} className="flex gap-3">
-                        <span
-                          aria-hidden="true"
-                          className="bg-accent mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                        />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
+      <PageHeader
+        eyebrow={servicesCopy.eyebrow}
+        title={servicesCopy.title}
+        intro={servicesCopy.intro}
+      >
+        <nav aria-label="Service tracks" className="mt-8 flex flex-wrap gap-3">
+          {serviceTracks.map((track) => (
+            <Link
+              key={track.id}
+              href={`#${track.id}`}
+              className="border-line text-ink hover:border-accent hover:text-accent rounded-full border bg-white px-5 py-2 text-sm font-semibold"
+            >
+              {track.title}
+            </Link>
+          ))}
+        </nav>
+      </PageHeader>
+      {serviceTracks.map((track, index) => (
+        <ServiceTrackSection key={track.id} track={track} tone={index % 2 ? "tinted" : "light"} />
+      ))}
       <CallToAction />
     </>
   );
