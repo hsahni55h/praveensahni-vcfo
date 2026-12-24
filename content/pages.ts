@@ -9,6 +9,9 @@ export const placeholders = {
 
 export const homeCopy = {
   hero: {
+    /** Shown first and largest, so visitors see the person before the firm. */
+    personName: "CA Praveen Sahni",
+    signatureNote: "Chartered Accountant since 1998",
     headline: "A seasoned CFO for your business, without the full-time cost.",
     intro: `Virtual CFO and Chartered Accountant services from Praveen Sahni, a CA with ${yearsOfExperience} years of finance leadership in manufacturing and listed companies.`,
     whatsappLabel: "WhatsApp",

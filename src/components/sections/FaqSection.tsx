@@ -23,7 +23,7 @@ export function FaqSection({ id, eyebrow, title, items, more, className }: Props
           {more ? (
             <Link
               href={more.href}
-              className="text-accent hover:text-ink mt-6 inline-flex items-center gap-2 text-sm font-semibold"
+              className="text-accent hover:text-ink mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold"
             >
               {more.label}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />

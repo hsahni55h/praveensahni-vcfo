@@ -9,13 +9,13 @@ import { siteConfig } from "@content/site";
 export function WhatsAppButton() {
   const { whatsapp } = siteConfig.contact;
   const classes =
-    "bg-whatsapp fixed right-5 bottom-5 z-30 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg shadow-slate-900/25 transition-transform hover:scale-105 sm:right-8 sm:bottom-8";
+    "bg-whatsapp fixed right-5 bottom-5 z-30 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg shadow-slate-900/25 transition-transform hover:scale-105 sm:right-8 sm:bottom-8 motion-reduce:hover:scale-100";
   const icon = <MessageCircle aria-hidden="true" className="h-7 w-7" strokeWidth={2} />;
 
   // Wrapped in a landmark so every bit of page content sits in one.
   if (whatsapp) {
     return (
-      <aside aria-label="WhatsApp">
+      <aside aria-label="WhatsApp" className="hidden md:block">
         <a
           href={`https://wa.me/${whatsapp}`}
           target="_blank"
@@ -29,7 +29,7 @@ export function WhatsAppButton() {
     );
   }
   return (
-    <aside aria-label="WhatsApp">
+    <aside aria-label="WhatsApp" className="hidden md:block">
       <Link
         href="/contact#channels"
         aria-label="WhatsApp: number coming soon. See contact options"

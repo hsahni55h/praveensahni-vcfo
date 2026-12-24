@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { siteConfig } from "@content/site";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { RevealOnScroll } from "@/components/motion/RevealOnScroll";
 import { env } from "@/config/env";
 import "./globals.css";
 
@@ -17,6 +19,12 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     type: "website",
   },
+};
+
+// Lets the layout use the full screen on notched phones; safe-area insets pad it back.
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#0b2545",
 };
 
 // The shell lives here (not in the (marketing) group) so the 404 page gets it too.
@@ -36,6 +44,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <WhatsAppButton />
+        <MobileActionBar />
+        <RevealOnScroll />
       </body>
     </html>
   );

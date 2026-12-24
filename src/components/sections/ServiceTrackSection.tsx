@@ -35,7 +35,7 @@ export function ServiceTrackSection({
             <li
               key={service.slug}
               id={service.slug}
-              className="border-line hover:border-accent/40 flex flex-col rounded-2xl border bg-white p-7 transition-colors hover:shadow-lg hover:shadow-slate-900/5"
+              className="card-lift border-line hover:border-accent/40 flex flex-col rounded-2xl border bg-white p-7"
             >
               <span className="bg-accent-soft text-accent flex h-12 w-12 items-center justify-center rounded-xl">
                 <Icon name={service.icon} className="h-6 w-6" />

@@ -15,7 +15,10 @@ export function WhyUs() {
           {whyUs.map((point, index) => {
             const PointIcon = icons[index % icons.length];
             return (
-              <li key={point.title} className="border-line rounded-2xl border bg-white p-8">
+              <li
+                key={point.title}
+                className="card-lift border-line hover:border-accent/40 rounded-2xl border bg-white p-8"
+              >
                 <span className="bg-accent-soft text-accent flex h-12 w-12 items-center justify-center rounded-xl">
                   <PointIcon aria-hidden="true" className="h-6 w-6" strokeWidth={1.75} />
                 </span>

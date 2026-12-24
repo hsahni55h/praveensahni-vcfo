@@ -23,8 +23,10 @@ export function TrackCards() {
               <article
                 key={track.id}
                 className={cn(
-                  "flex flex-col rounded-3xl p-8 sm:p-10",
-                  lead ? "bg-brand on-dark text-white" : "border-line bg-surface border",
+                  "card-lift flex flex-col rounded-3xl p-7 sm:p-10",
+                  lead
+                    ? "bg-brand on-dark ledger text-white"
+                    : "border-line hover:border-accent/40 border bg-white",
                 )}
               >
                 <p
@@ -56,7 +58,7 @@ export function TrackCards() {
                 <Link
                   href={`/services#${track.id}`}
                   className={cn(
-                    "mt-10 inline-flex items-center gap-2 self-start text-sm font-semibold",
+                    "mt-8 inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold",
                     lead ? "text-accent-bright hover:text-white" : "text-accent hover:text-ink",
                   )}
                 >

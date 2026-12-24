@@ -25,7 +25,7 @@ export default function ServicesPage() {
             <Link
               key={track.id}
               href={`#${track.id}`}
-              className="border-line text-ink hover:border-accent hover:text-accent rounded-full border bg-white px-5 py-2 text-sm font-semibold"
+              className="border-line text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center rounded-full border bg-white px-5 text-sm font-semibold"
             >
               {track.title}
             </Link>

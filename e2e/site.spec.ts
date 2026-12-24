@@ -20,12 +20,59 @@ for (const { path, heading } of pages) {
     });
 
     test("has no automatically detectable accessibility violations", async ({ page }) => {
+      // Reduced motion keeps every section visible, so axe checks the whole page.
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(path);
       const results = await new AxeBuilder({ page }).analyze();
       expect(results.violations).toEqual([]);
     });
   });
 }
+
+const widths = [
+  { name: "phone", width: 320, height: 640 },
+  { name: "large phone", width: 414, height: 896 },
+  { name: "tablet", width: 768, height: 1024 },
+  { name: "desktop", width: 1440, height: 900 },
+];
+
+test.describe("layout fits every screen", () => {
+  // Viewport sizes are set explicitly, so one browser project is enough.
+  test.skip(({ isMobile }) => isMobile, "covered by the explicit widths below");
+
+  for (const { name, width, height } of widths) {
+    test(`no horizontal scrolling on a ${name} (${width}px)`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      for (const { path } of pages) {
+        await page.goto(path);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(overflow, `${path} overflows by ${overflow}px`).toBeLessThanOrEqual(0);
+      }
+    });
+  }
+});
+
+test("phones get a quick-actions bar instead of the floating WhatsApp button", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  const bar = page.getByRole("navigation", { name: "Quick actions" });
+  const floating = page.getByRole("complementary", { name: "WhatsApp" }).getByRole("link");
+  if (isMobile) {
+    await expect(bar).toBeVisible();
+    await expect(floating).toBeHidden();
+    await expect(bar.getByRole("link", { name: "Call" })).toHaveAttribute(
+      "href",
+      "/contact#channels",
+    );
+  } else {
+    await expect(bar).toBeHidden();
+    await expect(floating).toBeVisible();
+  }
+});
 
 test("visitor can navigate from home to services via the header", async ({ page, isMobile }) => {
   await page.goto("/");

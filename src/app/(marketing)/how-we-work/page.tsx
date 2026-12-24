@@ -37,8 +37,8 @@ export default function HowWeWorkPage() {
                 key={model.title}
                 className={
                   index === 0
-                    ? "bg-brand on-dark flex flex-col rounded-3xl p-8 text-white"
-                    : "border-line flex flex-col rounded-3xl border bg-white p-8"
+                    ? "card-lift bg-brand on-dark ledger flex flex-col rounded-3xl p-7 text-white sm:p-8"
+                    : "card-lift border-line hover:border-accent/40 flex flex-col rounded-3xl border bg-white p-7 sm:p-8"
                 }
               >
                 <p

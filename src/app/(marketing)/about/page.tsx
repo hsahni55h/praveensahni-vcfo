@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="from-surface bg-gradient-to-b to-white">
+      <section className="from-surface to-paper bg-gradient-to-b">
         <Container className="grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionHeading
@@ -83,7 +83,10 @@ export default function AboutPage() {
           />
           <ul className="mt-10 grid gap-6 md:grid-cols-3">
             {qualifications.map((item) => (
-              <li key={item.title} className="border-line rounded-2xl border bg-white p-7">
+              <li
+                key={item.title}
+                className="card-lift border-line hover:border-accent/40 rounded-2xl border bg-white p-7"
+              >
                 <h3 className="text-lg font-semibold">{item.title}</h3>
                 {"placeholder" in item && item.placeholder ? (
                   <PlaceholderBadge className="mt-3">{item.detail}</PlaceholderBadge>

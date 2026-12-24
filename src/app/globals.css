@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/fraunces/wght-italic.css";
 
 /* Design tokens. Change colours and fonts here; components use these names. */
 @theme {
@@ -8,19 +9,23 @@
   --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
 
   --color-ink: #0b1424;
-  --color-muted: #475569;
-  --color-line: #e3e8ef;
-  --color-surface: #f5f7fa;
+  --color-muted: #5b5448;
+  --color-line: #e6dfcf;
+  /* Warm ivory: page background (paper) and tinted bands (surface). */
+  --color-paper: #fbf8f1;
+  --color-surface: #f4eee1;
   /* Deep navy for brand elements; night for full-width dark bands. */
   --color-brand: #0b2545;
   --color-brand-dark: #081b34;
-  --color-night: #07142a;
-  /* Teal for text and buttons on white; mint for highlights on dark bands. */
-  --color-accent: #0f766e;
-  --color-accent-dark: #0b5d57;
-  --color-accent-bright: #5eead4;
-  --color-accent-soft: #e6f5f2;
-  --color-whatsapp: #128c7e;
+  --color-night: #0a1a33;
+  /* Brass for text and accents on light backgrounds (AA on paper and surface);
+     gold for highlights and buttons on dark bands. */
+  --color-accent: #7a5c17;
+  --color-accent-dark: #5f4711;
+  --color-accent-bright: #d9b45a;
+  --color-accent-bright-hover: #e6c677;
+  --color-accent-soft: #efe3c4;
+  --color-whatsapp: #0f7a6d;
 }
 
 html {
@@ -29,7 +34,7 @@ html {
 }
 
 body {
-  background: #ffffff;
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -56,6 +61,59 @@ body {
 
 .on-dark :focus-visible {
   outline-color: var(--color-accent-bright);
+}
+
+/* Faint ledger lines for dark bands: horizontal rules plus a double margin rule. */
+.ledger {
+  background-image:
+    linear-gradient(
+      to right,
+      transparent calc(var(--ledger-margin, 8%) - 1px),
+      rgb(217 180 90 / 0.1) calc(var(--ledger-margin, 8%) - 1px),
+      rgb(217 180 90 / 0.1) var(--ledger-margin, 8%),
+      transparent var(--ledger-margin, 8%),
+      transparent calc(var(--ledger-margin, 8%) + 3px),
+      rgb(217 180 90 / 0.1) calc(var(--ledger-margin, 8%) + 3px),
+      rgb(217 180 90 / 0.1) calc(var(--ledger-margin, 8%) + 4px),
+      transparent calc(var(--ledger-margin, 8%) + 4px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgb(255 255 255 / 0.045) 31px,
+      rgb(255 255 255 / 0.045) 32px
+    );
+}
+
+/* Gentle lift for cards. Transform only runs when motion is allowed. */
+.card-lift {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.card-lift:hover {
+  box-shadow: 0 14px 30px -18px rgb(11 37 69 / 0.35);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-lift:hover {
+    transform: translateY(-4px);
+  }
+
+  /* Sections fade and slide in on scroll. Only sections below the fold are marked
+     pending (by RevealOnScroll), so content is never hidden without JavaScript. */
+  [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  [data-reveal="shown"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

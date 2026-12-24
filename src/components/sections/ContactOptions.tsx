@@ -52,7 +52,10 @@ export function ContactOptions({ email, whatsapp, phone, bookingUrl }: Props) {
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
       {channels.map(({ icon: ChannelIcon, title, text, link }) => (
-        <li key={title} className="border-line rounded-2xl border bg-white p-6">
+        <li
+          key={title}
+          className="card-lift border-line hover:border-accent/40 rounded-2xl border bg-white p-6"
+        >
           <span className="bg-accent-soft text-accent flex h-11 w-11 items-center justify-center rounded-xl">
             <ChannelIcon aria-hidden="true" className="h-5 w-5" />
           </span>

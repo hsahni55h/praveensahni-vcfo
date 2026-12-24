@@ -18,23 +18,26 @@ export function Logo({
     .map((word) => word[0])
     .join("");
   return (
-    <Link href="/" className="flex items-center gap-3" onClick={onClick}>
+    <Link href="/" className="flex min-h-11 min-w-0 items-center gap-3" onClick={onClick}>
       <span
         aria-hidden="true"
         className={cn(
           "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-serif text-lg font-semibold",
-          dark ? "text-night bg-accent-bright" : "bg-brand text-white",
+          dark ? "text-night bg-accent-bright" : "bg-brand text-accent-bright",
         )}
       >
         {initials}
       </span>
       <span className="flex flex-col leading-tight">
         <span
-          className={cn("font-serif text-lg font-semibold", dark ? "text-white" : "text-brand")}
+          className={cn(
+            "font-serif text-base font-semibold whitespace-nowrap sm:text-lg",
+            dark ? "text-white" : "text-brand",
+          )}
         >
           {siteConfig.name}
         </span>
-        <span className={cn("text-xs", dark ? "text-white/70" : "text-muted")}>
+        <span className={cn("text-[0.6875rem] sm:text-xs", dark ? "text-white/70" : "text-muted")}>
           {siteConfig.tagline}
         </span>
       </span>

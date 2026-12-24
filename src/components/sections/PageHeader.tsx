@@ -15,7 +15,7 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <section className="from-surface border-line border-b bg-gradient-to-b to-white">
+    <section className="from-surface border-line to-paper border-b bg-gradient-to-b">
       <Container className="py-16 sm:py-20">
         <SectionHeading
           as="h1"

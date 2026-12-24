@@ -25,7 +25,7 @@ function FooterColumn({
       <h2 className="font-sans text-sm font-semibold tracking-widest text-white uppercase">
         {title}
       </h2>
-      <ul className="mt-4 space-y-3">
+      <ul className="mt-3 lg:mt-4 lg:space-y-3">
         {links.map((link) => (
           <li key={link.href}>
             {external ? (
@@ -33,13 +33,16 @@ function FooterColumn({
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-white/70 hover:text-white"
+                className="inline-flex min-h-11 min-w-11 items-center text-sm text-white/70 hover:text-white lg:min-h-0"
               >
                 {link.label}
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ) : (
-              <Link href={link.href} className="text-sm text-white/70 hover:text-white">
+              <Link
+                href={link.href}
+                className="inline-flex min-h-11 min-w-11 items-center text-sm text-white/70 hover:text-white lg:min-h-0"
+              >
                 {link.label}
               </Link>
             )}
@@ -69,7 +72,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-night on-dark text-white">
+    <footer className="bg-night on-dark ledger pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-white md:pb-0">
       <Container className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Logo tone="dark" />
@@ -112,10 +115,13 @@ export function Footer() {
             © <CurrentYear /> {siteConfig.name} All rights reserved.
           </p>
           <nav aria-label="Legal">
-            <ul className="flex gap-5">
+            <ul className="flex flex-wrap gap-x-5">
               {siteConfig.footer.legal.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="hover:text-white">
+                  <Link
+                    href={link.href}
+                    className="inline-flex min-h-11 min-w-11 items-center hover:text-white lg:min-h-0"
+                  >
                     {link.label}
                   </Link>
                 </li>

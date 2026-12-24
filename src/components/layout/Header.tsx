@@ -65,7 +65,7 @@ function ServicesDropdown({ item, active }: { item: NavItem; active: boolean }) 
         // Keyboard activation (detail 0) toggles. Pointer clicks only open, because hover
         // (or a touch tap, which also fires mouseenter) has already opened the menu.
         onClick={(event) => setOpen((value) => (event.detail === 0 ? !value : true))}
-        className="text-ink/70 hover:text-ink ml-0.5 rounded p-1"
+        className="text-ink/70 hover:text-ink ml-0.5 rounded p-1.5"
       >
         <ChevronDown
           aria-hidden="true"
@@ -126,8 +126,8 @@ export function Header() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname?.startsWith(href));
 
   return (
-    <header className="border-line sticky top-0 z-40 border-b bg-white/95 backdrop-blur">
-      <Container className="flex h-18 items-center justify-between gap-6">
+    <header className="border-line bg-paper/95 sticky top-0 z-40 border-b backdrop-blur">
+      <Container className="flex h-18 items-center justify-between gap-3 sm:gap-6">
         <Logo onClick={() => setOpen(false)} />
 
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
@@ -155,7 +155,7 @@ export function Header() {
 
         <button
           type="button"
-          className="text-ink border-line inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium lg:hidden"
+          className="text-ink border-line inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border bg-white px-3 text-sm font-medium sm:px-4 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={toggle}
@@ -165,7 +165,7 @@ export function Header() {
           ) : (
             <Menu aria-hidden="true" className="h-4 w-4" />
           )}
-          {open ? "Close" : "Menu"}
+          <span className="sr-only sm:not-sr-only">{open ? "Close" : "Menu"}</span>
         </button>
       </Container>
 
@@ -177,7 +177,7 @@ export function Header() {
           onClick={(event) => {
             if ((event.target as HTMLElement).closest("a")) setOpen(false);
           }}
-          className="border-line max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t bg-white lg:hidden"
+          className="border-line max-h-[calc(100dvh-9rem-env(safe-area-inset-bottom))] overflow-y-auto border-t bg-white md:max-h-[calc(100dvh-4.5rem)] lg:hidden"
         >
           <Container className="flex flex-col py-4">
             <ul className="flex flex-col">
@@ -199,7 +199,7 @@ export function Header() {
                         <li key={child.href}>
                           <Link
                             href={child.href}
-                            className="text-muted hover:text-ink block rounded-lg px-2 py-2 text-sm"
+                            className="text-muted hover:text-ink block rounded-lg px-2 py-3 text-sm"
                           >
                             {child.label}
                           </Link>

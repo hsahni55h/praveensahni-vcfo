@@ -91,7 +91,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled
-        className="bg-accent mt-8 inline-flex w-full items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        className="bg-brand mt-8 inline-flex min-h-11 w-full items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {form.submit}
       </button>
