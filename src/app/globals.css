@@ -5,25 +5,51 @@
 @theme {
   --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --color-ink: #0f172a;
-  --color-muted: #475569;
-  --color-line: #e2e8f0;
-  --color-surface: #f6f8fb;
-  --color-brand: #14396b;
-  --color-brand-dark: #0d2848;
-  --color-accent: #0e7c66;
-  --color-accent-soft: #e6f4f0;
+  --color-ink: #0b1424;
+  --color-muted: #5b5448;
+  --color-line: #e6dfcf;
+  /* Warm ivory: page background (paper) and tinted bands (surface). */
+  --color-paper: #fbf8f1;
+  --color-surface: #f4eee1;
+  /* Deep navy for brand elements; night for full-width dark bands. */
+  --color-brand: #0b2545;
+  --color-brand-dark: #081b34;
+  --color-night: #0a1a33;
+  /* Brass for text and accents on light backgrounds (AA on paper and surface);
+     gold for highlights and buttons on dark bands. */
+  --color-accent: #7a5c17;
+  --color-accent-dark: #5f4711;
+  --color-accent-bright: #d9b45a;
+  --color-accent-bright-hover: #e6c677;
+  --color-accent-soft: #efe3c4;
+  --color-whatsapp: #0f7a6d;
 }
 
 html {
   color-scheme: light;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: #ffffff;
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* In the base layer so utilities such as font-sans can still override them. */
+@layer base {
+  /* One typeface everywhere; headings differ by weight and size only. */
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+  }
+
+  /* Keep anchored sections clear of the sticky header. */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
 }
 
 :focus-visible {
@@ -31,7 +57,30 @@ body {
   outline-offset: 2px;
 }
 
+.on-dark :focus-visible {
+  outline-color: var(--color-accent-bright);
+}
+
+/* Gentle lift for cards. Transform only runs when motion is allowed. */
+.card-lift {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.card-lift:hover {
+  box-shadow: 0 14px 30px -18px rgb(11 37 69 / 0.35);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-lift:hover {
+    transform: translateY(-4px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   * {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;

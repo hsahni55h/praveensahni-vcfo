@@ -4,7 +4,7 @@ import { env } from "@/config/env";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
-  return siteConfig.nav.map((item) => ({
-    url: `${base}${item.href === "/" ? "" : item.href}`,
+  return siteConfig.routes.map((route) => ({
+    url: `${base}${route === "/" ? "" : route}`,
   }));
 }

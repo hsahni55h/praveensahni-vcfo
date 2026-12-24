@@ -2,10 +2,14 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const pages = [
-  { path: "/", heading: /senior finance leadership/i },
+  { path: "/", heading: /a seasoned cfo for your business/i },
   { path: "/services", heading: /^services$/i },
   { path: "/about", heading: /about praveen/i },
+  { path: "/how-we-work", heading: /^how we work$/i },
   { path: "/contact", heading: /^contact$/i },
+  { path: "/privacy", heading: /privacy policy/i },
+  { path: "/terms", heading: /terms of use/i },
+  { path: "/disclaimer", heading: /disclaimer/i },
 ];
 
 for (const { path, heading } of pages) {
@@ -15,7 +19,25 @@ for (const { path, heading } of pages) {
       await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
     });
 
+    test("loads without console errors or hydration warnings", async ({ page }) => {
+      const problems: string[] = [];
+      page.on("console", (message) => {
+        if (message.type() === "error" || /hydrat/i.test(message.text())) {
+          problems.push(message.text());
+        }
+      });
+      page.on("pageerror", (error) => problems.push(error.message));
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      // Scroll through so every reveal and count-up runs.
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await page.waitForTimeout(300);
+      expect(problems).toEqual([]);
+    });
+
     test("has no automatically detectable accessibility violations", async ({ page }) => {
+      // Reduced motion keeps every section visible, so axe checks the whole page.
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(path);
       const results = await new AxeBuilder({ page }).analyze();
       expect(results.violations).toEqual([]);
@@ -23,22 +45,107 @@ for (const { path, heading } of pages) {
   });
 }
 
+const widths = [
+  { name: "phone", width: 320, height: 640 },
+  { name: "large phone", width: 414, height: 896 },
+  { name: "tablet", width: 768, height: 1024 },
+  { name: "desktop", width: 1440, height: 900 },
+];
+
+test.describe("layout fits every screen", () => {
+  // Viewport sizes are set explicitly, so one browser project is enough.
+  test.skip(({ isMobile }) => isMobile, "covered by the explicit widths below");
+
+  for (const { name, width, height } of widths) {
+    test(`no horizontal scrolling on a ${name} (${width}px)`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      for (const { path } of pages) {
+        await page.goto(path);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(overflow, `${path} overflows by ${overflow}px`).toBeLessThanOrEqual(0);
+      }
+    });
+  }
+});
+
+test("phones get a quick-actions bar instead of the floating WhatsApp button", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  const bar = page.getByRole("navigation", { name: "Quick actions" });
+  const floating = page.getByRole("complementary", { name: "WhatsApp" }).getByRole("link");
+  if (isMobile) {
+    await expect(bar).toBeVisible();
+    await expect(floating).toBeHidden();
+    await expect(bar.getByRole("link", { name: "Call" })).toHaveAttribute(
+      "href",
+      "/contact#channels",
+    );
+  } else {
+    await expect(bar).toBeHidden();
+    await expect(floating).toBeVisible();
+  }
+});
+
 test("visitor can navigate from home to services via the header", async ({ page, isMobile }) => {
   await page.goto("/");
   if (isMobile) {
     await page.getByRole("button", { name: "Menu" }).click();
     await page
       .getByRole("navigation", { name: "Mobile" })
-      .getByRole("link", { name: "Services" })
+      .getByRole("link", { name: "Services", exact: true })
       .click();
   } else {
     await page
       .getByRole("navigation", { name: "Main" })
-      .getByRole("link", { name: "Services" })
+      .getByRole("link", { name: "Services", exact: true })
       .click();
   }
   await expect(page).toHaveURL(/\/services$/);
   await expect(page.getByRole("heading", { level: 1, name: /^services$/i })).toBeVisible();
+});
+
+test("Services menu leads to the subsidies category", async ({ page, isMobile }) => {
+  await page.goto("/");
+  if (isMobile) {
+    await page.getByRole("button", { name: "Menu" }).click();
+    const mobile = page.getByRole("navigation", { name: "Mobile" });
+    await mobile.getByRole("button", { name: "Show services" }).click();
+    await mobile.getByRole("button", { name: "Show CA & Compliance Services services" }).click();
+    await mobile.getByRole("link", { name: "Government subsidies & incentives" }).click();
+  } else {
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Services", exact: true })
+      .hover();
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Government subsidies & incentives" })
+      .click();
+  }
+  await expect(page).toHaveURL(/\/services#subsidies$/);
+  await expect(
+    page.getByRole("heading", { level: 3, name: "Government subsidies & incentives" }),
+  ).toBeInViewport();
+});
+
+test("desktop Services menu stays open while moving into the panel and opens a service", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "desktop hover menu only");
+  await page.goto("/");
+  const main = page.getByRole("navigation", { name: "Main" });
+  await main.getByRole("link", { name: "Services", exact: true }).hover();
+  const gst = main.getByRole("link", { name: "GST", exact: true });
+  await expect(gst).toBeVisible();
+  await gst.hover();
+  await gst.click();
+  await expect(page).toHaveURL(/\/services#gst$/);
+  await expect(page.getByRole("heading", { level: 4, name: "GST", exact: true })).toBeInViewport();
 });
 
 test("unknown pages show the not-found page", async ({ page }) => {
