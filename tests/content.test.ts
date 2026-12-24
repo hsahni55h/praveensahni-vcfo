@@ -15,24 +15,32 @@ describe("content", () => {
     }
   });
 
-  it("has the three service groups, Virtual CFO first, each with services", () => {
-    expect(serviceTracks.map((track) => track.id)).toEqual([
-      "virtual-cfo",
-      "ca-services",
-      "subsidies",
-    ]);
+  it("has two service tracks, Virtual CFO first, each grouped into categories", () => {
+    expect(serviceTracks.map((track) => track.id)).toEqual(["virtual-cfo", "ca-services"]);
     for (const track of serviceTracks) {
-      expect(track.services.length).toBeGreaterThanOrEqual(4);
+      expect(track.categories.length).toBeGreaterThanOrEqual(3);
+      for (const category of track.categories) {
+        expect(category.services.length).toBeGreaterThanOrEqual(2);
+      }
     }
+    const caCategories = serviceTracks[1].categories.map((category) => category.id);
+    expect(caCategories).toContain("subsidies");
   });
 
-  it("links the Services dropdown to the track anchors", () => {
+  it("links the Services menu to both tracks, every category and every service", () => {
     const servicesItem = siteConfig.nav.find((item) => item.href === "/services");
-    const anchors =
-      (servicesItem && "children" in servicesItem ? servicesItem.children : undefined) ?? [];
-    expect(anchors.map((child) => child.href)).toEqual(
+    const columns = servicesItem?.children ?? [];
+    expect(columns.map((column) => column.href)).toEqual(
       serviceTracks.map((track) => `/services#${track.id}`),
     );
+    const groupHrefs = columns.flatMap((column) => column.groups.map((group) => group.href));
+    const serviceHrefs = columns.flatMap((column) =>
+      column.groups.flatMap((group) => group.links.map((link) => link.href)),
+    );
+    expect(groupHrefs).toEqual(
+      serviceTracks.flatMap((track) => track.categories.map((c) => `/services#${c.id}`)),
+    );
+    expect(serviceHrefs).toEqual(services.map((service) => `/services#${service.slug}`));
   });
 
   it("uses internal absolute paths for navigation and routes", () => {

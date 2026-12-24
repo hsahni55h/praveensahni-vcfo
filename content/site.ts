@@ -3,9 +3,28 @@
  * DRAFT content: to be replaced with real details from Praveen.
  */
 import { yearsOfExperience } from "./profile";
+import { serviceTracks } from "./services";
 
-export type NavLink = { label: string; href: string; description?: string };
-export type NavItem = NavLink & { children?: readonly NavLink[] };
+export type NavLink = { label: string; href: string };
+/** A heading in the Services menu (a category) with its own links (the services). */
+export type NavGroup = NavLink & { links: readonly NavLink[] };
+/** A Services menu column (a track) and its categories. */
+export type NavColumn = NavLink & { groups: readonly NavGroup[] };
+export type NavItem = NavLink & { children?: readonly NavColumn[] };
+
+/** The Services menu is built from content/services.ts, so it always lists every service. */
+const servicesMenu: readonly NavColumn[] = serviceTracks.map((track) => ({
+  label: track.title,
+  href: `/services#${track.id}`,
+  groups: track.categories.map((category) => ({
+    label: category.title,
+    href: `/services#${category.id}`,
+    links: category.services.map((service) => ({
+      label: service.title,
+      href: `/services#${service.slug}`,
+    })),
+  })),
+}));
 
 // The firm name lives here only. Change it once and every page follows.
 const name = "Praveen Sahni & Co.";
@@ -32,32 +51,15 @@ export const siteConfig = {
     {
       label: "Services",
       href: "/services",
-      children: [
-        {
-          label: "Virtual CFO",
-          href: "/services#virtual-cfo",
-          description: "Planning, reporting, cash and funding",
-        },
-        {
-          label: "CA & compliance",
-          href: "/services#ca-services",
-          description: "Tax, GST, audit and compliance",
-        },
-        {
-          label: "Subsidies & incentives",
-          href: "/services#subsidies",
-          description: "Government subsidies, export and state incentives",
-        },
-      ],
+      children: servicesMenu,
     },
     { label: "How we work", href: "/how-we-work" },
     { label: "Contact", href: "/contact" },
   ] satisfies readonly NavItem[],
   footer: {
     services: [
-      { label: "Virtual CFO", href: "/services#virtual-cfo" },
-      { label: "CA & compliance", href: "/services#ca-services" },
-      { label: "Subsidies & incentives", href: "/services#subsidies" },
+      ...serviceTracks.map((track) => ({ label: track.title, href: `/services#${track.id}` })),
+      { label: "Government subsidies & incentives", href: "/services#subsidies" },
     ],
     firm: [
       { label: "About", href: "/about" },

@@ -1,5 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { services } from "@content/services";
 import { siteConfig } from "@content/site";
 import { describe, expect, it, vi } from "vitest";
 import { Header } from "@/components/layout/Header";
@@ -25,18 +26,24 @@ describe("Header", () => {
     toggle.focus();
     await user.keyboard("{Enter}");
     expect(toggle).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("link", { name: /^virtual cfo/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Virtual CFO & Advisory" })).toHaveAttribute(
       "href",
       "/services#virtual-cfo",
     );
-    expect(screen.getByRole("link", { name: /^ca & compliance/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "CA & Compliance Services" })).toHaveAttribute(
       "href",
       "/services#ca-services",
     );
-    expect(screen.getByRole("link", { name: /^subsidies & incentives/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Government subsidies & incentives" })).toHaveAttribute(
       "href",
       "/services#subsidies",
     );
+    for (const service of services) {
+      expect(screen.getByRole("link", { name: service.title })).toHaveAttribute(
+        "href",
+        `/services#${service.slug}`,
+      );
+    }
 
     await user.keyboard("{Escape}");
     expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -53,17 +60,25 @@ describe("Header", () => {
     );
   });
 
-  it("opens and closes the mobile menu, including the service anchors", async () => {
+  it("opens the mobile menu with a Services accordion of both tracks", async () => {
     const user = userEvent.setup();
     render(<Header />);
     const toggle = screen.getByRole("button", { name: "Menu" });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     await user.click(toggle);
     expect(screen.getByRole("button", { name: "Close" })).toHaveAttribute("aria-expanded", "true");
-    const mobile = screen.getByRole("navigation", { name: "Mobile" });
-    expect(mobile).toHaveTextContent("Virtual CFO");
-    expect(mobile).toHaveTextContent("CA & compliance");
-    expect(mobile).toHaveTextContent("Subsidies & incentives");
+    const mobile = within(screen.getByRole("navigation", { name: "Mobile" }));
+
+    await user.click(mobile.getByRole("button", { name: "Show services" }));
+    expect(mobile.getByRole("link", { name: "Virtual CFO & Advisory" })).toBeInTheDocument();
+    const caToggle = mobile.getByRole("button", { name: "Show CA & Compliance Services services" });
+    expect(caToggle).toHaveAttribute("aria-expanded", "false");
+    await user.click(caToggle);
+    expect(caToggle).toHaveAttribute("aria-expanded", "true");
+    expect(mobile.getByRole("link", { name: "EPCG licence compliance" })).toHaveAttribute(
+      "href",
+      "/services#epcg",
+    );
   });
 
   it("closes the mobile menu on Escape", async () => {

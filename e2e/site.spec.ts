@@ -108,25 +108,44 @@ test("visitor can navigate from home to services via the header", async ({ page,
   await expect(page.getByRole("heading", { level: 1, name: /^services$/i })).toBeVisible();
 });
 
-test("Services dropdown leads to the subsidies section", async ({ page, isMobile }) => {
+test("Services menu leads to the subsidies category", async ({ page, isMobile }) => {
   await page.goto("/");
   if (isMobile) {
     await page.getByRole("button", { name: "Menu" }).click();
-    await page
-      .getByRole("navigation", { name: "Mobile" })
-      .getByRole("link", { name: "Subsidies & incentives" })
-      .click();
+    const mobile = page.getByRole("navigation", { name: "Mobile" });
+    await mobile.getByRole("button", { name: "Show services" }).click();
+    await mobile.getByRole("button", { name: "Show CA & Compliance Services services" }).click();
+    await mobile.getByRole("link", { name: "Government subsidies & incentives" }).click();
   } else {
-    await page.getByRole("button", { name: "Services menu" }).click();
     await page
       .getByRole("navigation", { name: "Main" })
-      .getByRole("link", { name: /^Subsidies & incentives/ })
+      .getByRole("link", { name: "Services", exact: true })
+      .hover();
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Government subsidies & incentives" })
       .click();
   }
   await expect(page).toHaveURL(/\/services#subsidies$/);
   await expect(
-    page.getByRole("heading", { level: 2, name: "Government subsidies & incentives" }),
+    page.getByRole("heading", { level: 3, name: "Government subsidies & incentives" }),
   ).toBeInViewport();
+});
+
+test("desktop Services menu stays open while moving into the panel and opens a service", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "desktop hover menu only");
+  await page.goto("/");
+  const main = page.getByRole("navigation", { name: "Main" });
+  await main.getByRole("link", { name: "Services", exact: true }).hover();
+  const gst = main.getByRole("link", { name: "GST", exact: true });
+  await expect(gst).toBeVisible();
+  await gst.hover();
+  await gst.click();
+  await expect(page).toHaveURL(/\/services#gst$/);
+  await expect(page.getByRole("heading", { level: 4, name: "GST", exact: true })).toBeInViewport();
 });
 
 test("unknown pages show the not-found page", async ({ page }) => {

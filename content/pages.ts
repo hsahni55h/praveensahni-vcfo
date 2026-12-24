@@ -19,9 +19,9 @@ export const homeCopy = {
   },
   tracks: {
     eyebrow: "What we do",
-    title: "How we can help",
+    title: "Two ways we can help",
     description:
-      "Most clients start with one area and add others as they grow. All of it is handled personally.",
+      "Most clients start with one track and add the other as they grow. Both are handled personally.",
     linkLabel: "Explore",
   },
   whyUs: { eyebrow: "Why work with us", title: "Experience you can lean on" },
@@ -57,7 +57,7 @@ export const servicesCopy = {
   eyebrow: "Services",
   title: "Services",
   intro:
-    "Virtual CFO and advisory, CA and compliance work, and government subsidies and incentives. Take a single service or a broader role; the scope is agreed upfront.",
+    "One practice, two tracks: Virtual CFO & Advisory, and CA & Compliance Services. Take a single service or a broader role; the scope is agreed upfront.",
 } as const;
 
 export const howWeWorkCopy = {
@@ -80,14 +80,16 @@ export const contactCopy = {
     notLive: "This form is a preview and is not sending messages yet. It will be switched on soon.",
     submit: "Send request",
     serviceOptions: [
-      "Virtual CFO",
-      "Funding and banking",
-      "Income tax",
+      "Virtual CFO & advisory",
+      "Loans, funding and treasury",
+      "Valuation, due diligence or IPO readiness",
+      "Taxation",
       "GST",
-      "Audit",
-      "Company and ROC compliance",
+      "Accounting and bookkeeping",
+      "Audit and assurance",
+      "Business registration and compliance",
       "Government subsidies and incentives",
-      "Personal tax (individuals)",
+      "Services for individuals",
       "Other",
     ],
   },

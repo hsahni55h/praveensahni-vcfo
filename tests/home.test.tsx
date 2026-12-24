@@ -12,12 +12,13 @@ describe("Home page", () => {
     expect(links[0]).toHaveAttribute("href", siteConfig.cta.href);
   });
 
-  it("presents every service group with links to their sections", () => {
+  it("presents both service tracks with links to their sections", () => {
     render(<HomePage />);
-    expect(screen.getByRole("heading", { level: 3, name: "Virtual CFO" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: "CA & compliance" })).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 3, name: "Subsidies & incentives" }),
+      screen.getByRole("heading", { level: 3, name: "Virtual CFO & Advisory" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 3, name: "CA & Compliance Services" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /explore virtual cfo/i })).toHaveAttribute(
       "href",
@@ -26,10 +27,6 @@ describe("Home page", () => {
     expect(screen.getByRole("link", { name: /explore ca & compliance/i })).toHaveAttribute(
       "href",
       "/services#ca-services",
-    );
-    expect(screen.getByRole("link", { name: /explore subsidies/i })).toHaveAttribute(
-      "href",
-      "/services#subsidies",
     );
   });
 

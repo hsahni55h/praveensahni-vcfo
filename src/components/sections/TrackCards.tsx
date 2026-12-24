@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { homeCopy } from "@content/pages";
-import { featuredServiceCount, serviceTracks } from "@content/services";
+import { serviceTracks } from "@content/services";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
@@ -16,14 +16,14 @@ export function TrackCards() {
           title={homeCopy.tracks.title}
           description={homeCopy.tracks.description}
         />
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
           {serviceTracks.map((track, index) => {
             const lead = index === 0;
             return (
               <article
                 key={track.id}
                 className={cn(
-                  "card-lift flex flex-col rounded-2xl p-7 sm:p-8",
+                  "card-lift flex flex-col rounded-2xl p-7 sm:p-10",
                   lead
                     ? "bg-brand on-dark text-white"
                     : "border-line hover:border-accent/40 border bg-white",
@@ -35,13 +35,13 @@ export function TrackCards() {
                     lead ? "text-accent-bright" : "text-accent",
                   )}
                 >
-                  {`0${index + 1}`}
+                  {track.eyebrow}
                 </p>
-                <h3 className="mt-3 text-2xl font-semibold">{track.label}</h3>
+                <h3 className="mt-3 text-2xl font-semibold sm:text-3xl">{track.title}</h3>
                 <p className={cn("mt-3", lead ? "text-white/80" : "text-muted")}>{track.summary}</p>
                 <ul className="mt-6 space-y-3">
-                  {track.services.slice(0, featuredServiceCount).map((service) => (
-                    <li key={service.slug} className="flex gap-3">
+                  {track.categories.map((category) => (
+                    <li key={category.id} className="flex gap-3">
                       <Check
                         aria-hidden="true"
                         className={cn(
@@ -49,7 +49,15 @@ export function TrackCards() {
                           lead ? "text-accent-bright" : "text-accent",
                         )}
                       />
-                      <span className={lead ? "text-white" : "text-ink"}>{service.title}</span>
+                      <Link
+                        href={`/services#${category.id}`}
+                        className={cn(
+                          "underline-offset-4 hover:underline",
+                          lead ? "text-white" : "text-ink",
+                        )}
+                      >
+                        {category.title}
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -60,7 +68,7 @@ export function TrackCards() {
                     lead ? "text-accent-bright hover:text-white" : "text-accent hover:text-ink",
                   )}
                 >
-                  {homeCopy.tracks.linkLabel} {track.label}
+                  {homeCopy.tracks.linkLabel} {track.title}
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </Link>
               </article>
