@@ -1,4 +1,6 @@
 import { faqs, featuredFaqs } from "@content/faq";
+import { legalPages } from "@content/legal";
+import { pageSeo } from "@content/seo";
 import { credentials, industries } from "@content/profile";
 import { serviceTracks, services } from "@content/services";
 import { siteConfig } from "@content/site";
@@ -49,6 +51,15 @@ describe("content", () => {
     }
     for (const route of siteConfig.routes) {
       expect(route.startsWith("/")).toBe(true);
+    }
+  });
+
+  it("has a search description for every page in the sitemap", () => {
+    const legalRoutes = Object.keys(legalPages).map((slug) => `/${slug}`);
+    for (const route of siteConfig.routes) {
+      const seo = (pageSeo as Record<string, { description: string }>)[route];
+      expect(seo !== undefined || legalRoutes.includes(route), route).toBe(true);
+      if (seo) expect(seo.description.length).toBeLessThanOrEqual(170);
     }
   });
 

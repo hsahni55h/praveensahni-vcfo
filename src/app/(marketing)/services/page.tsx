@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@content/seo";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { servicesCopy } from "@content/pages";
 import { serviceTracks } from "@content/services";
@@ -6,11 +8,7 @@ import { CallToAction } from "@/components/sections/CallToAction";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ServiceTrackSection } from "@/components/sections/ServiceTrackSection";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Virtual CFO & Advisory (planning, MIS, funding, valuation, governance) and CA & Compliance Services (tax, GST, audit, ROC, government subsidies and incentives).",
-};
+export const metadata: Metadata = pageMetadata({ path: "/services", ...pageSeo["/services"] });
 
 export default function ServicesPage() {
   return (

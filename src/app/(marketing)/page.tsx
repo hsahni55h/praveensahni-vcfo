@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageSeo } from "@content/seo";
 import { featuredFaqs } from "@content/faq";
 import { homeCopy } from "@content/pages";
 import { processSteps } from "@content/profile";
@@ -9,6 +11,12 @@ import { Industries } from "@/components/sections/Industries";
 import { Process } from "@/components/sections/Process";
 import { TrackCards } from "@/components/sections/TrackCards";
 import { WhyUs } from "@/components/sections/WhyUs";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  description: pageSeo["/"].description,
+});
 
 export default function HomePage() {
   return (

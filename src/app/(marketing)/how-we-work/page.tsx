@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@content/seo";
+import { pageMetadata } from "@/lib/metadata";
 import { Check } from "lucide-react";
 import { afterYouGetInTouch, engagementModels, feesNote } from "@content/engagement";
 import { faqs } from "@content/faq";
@@ -10,11 +12,10 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { Process } from "@/components/sections/Process";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-export const metadata: Metadata = {
-  title: "How we work",
-  description:
-    "Monthly retainer, one-off project or a single consultation. Scope and fees are agreed upfront after a short call.",
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/how-we-work",
+  ...pageSeo["/how-we-work"],
+});
 
 export default function HowWeWorkPage() {
   return (

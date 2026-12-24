@@ -1,12 +1,12 @@
 # praveensahni-vcfo
 
-Website for Praveen Sahni's virtual CFO practice. Built with Next.js (App Router), TypeScript, Tailwind CSS, pnpm and uv.
+Website for Praveen Sahni & Co. (Chartered Accountants · Virtual CFO): one practice with two service tracks, Virtual CFO & Advisory and CA & Compliance Services. Built with Next.js (App Router), TypeScript, Tailwind CSS, pnpm and uv.
 
 The full plan, decisions and delivery steps are in [docs/PLAN.md](docs/PLAN.md).
 
 ## Requirements
 
-- Node.js 22 or newer (see `.nvmrc`)
+- Node.js 22 (pinned in `.nvmrc` and `engines`; CI and Vercel use the same version)
 - [pnpm](https://pnpm.io/installation)
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) (Python tooling for git hooks and scripts)
 - [gitleaks](https://github.com/gitleaks/gitleaks#installing) (secret scanning in the pre-commit hook; `brew install gitleaks`)
@@ -34,12 +34,35 @@ pnpm dev                     # http://localhost:3000
 | `pnpm test:coverage`            | Unit tests with coverage                     |
 | `pnpm e2e`                      | End-to-end tests (Playwright)                |
 
-First time running e2e tests: `pnpm exec playwright install chromium`.
+First time running e2e tests: `pnpm exec playwright install chromium`. If the browser download is blocked (for example by a corporate proxy), run them in your installed Google Chrome instead: `PW_CHANNEL=chrome pnpm e2e`.
+
+## How to edit content
+
+All text and data shown on the site lives in `content/`. Components only render it, so changing wording never means touching a component. Every file is typed, so `pnpm check` catches a missing field or a broken link before it reaches the site.
+
+| To change…                                                | Edit                    |
+| --------------------------------------------------------- | ----------------------- |
+| Firm name, tagline, navigation, footer, contact details   | `content/site.ts`       |
+| Services: the two tracks, their categories and services   | `content/services.ts`   |
+| Experience, career timeline, results, qualifications      | `content/profile.ts`    |
+| Headings and intros on each page, contact form options    | `content/pages.ts`      |
+| Engagement models and fees note (How we work)             | `content/engagement.ts` |
+| Questions and answers (`featured: true` shows on Home)    | `content/faq.ts`        |
+| Privacy, Terms and Disclaimer text                        | `content/legal.ts`      |
+| Page titles and descriptions for Google and link previews | `content/seo.ts`        |
+
+Common edits:
+
+- **Add a service:** add an entry (`slug`, `title`, `summary`, 2–3 `points`, `icon`) to a category in `content/services.ts`. It appears on the Services page, in the header Services menu and in the mobile menu automatically, linked at `/services#<slug>`. New icons are mapped in `src/components/ui/Icon.tsx`.
+- **Add contact details:** fill in the empty fields in `siteConfig.contact` (`content/site.ts`). The WhatsApp button, phone action bar and contact cards switch from placeholders to live links on their own.
+- **Change years of experience:** update `yearsOfExperience` in `content/profile.ts`; every page uses that one value.
+
+Then run `pnpm check && pnpm test` and look at the result with `pnpm dev`.
 
 ## Project layout
 
 ```
-content/    Site text and details (content/site.ts is the single source of truth)
+content/    All site text and data (see "How to edit content")
 docs/       Plan, architecture decision records (adr/), runbook
 e2e/        Playwright tests
 scripts/    Python helper scripts, run with `uv run`
