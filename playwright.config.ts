@@ -2,6 +2,9 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PORT = Number(process.env.PORT ?? 3000);
 const isCI = Boolean(process.env.CI);
+// Optional: PW_CHANNEL=chrome runs the tests in the installed Google Chrome instead of the
+// bundled Chromium (useful where a network proxy blocks the browser download).
+const channel = process.env.PW_CHANNEL || undefined;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -12,6 +15,7 @@ export default defineConfig({
   use: {
     baseURL: process.env.BASE_URL ?? `http://localhost:${PORT}`,
     trace: "on-first-retry",
+    channel,
   },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },

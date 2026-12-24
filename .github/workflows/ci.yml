@@ -52,8 +52,21 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # Browsers are cached per lockfile; system libraries are always installed (fast, apt).
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+
       - name: Install browser
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: pnpm exec playwright install --with-deps chromium
+
+      - name: Install browser system dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium
 
       # With CI set, playwright.config.ts serves the production build (pnpm start).
       - name: End-to-end tests

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@content/seo";
+import { pageMetadata } from "@/lib/metadata";
 import { Quote } from "lucide-react";
 import { aboutCopy } from "@content/pages";
 import {
@@ -7,7 +9,6 @@ import {
   qualifications,
   selectedResults,
   values,
-  yearsOfExperience,
 } from "@content/profile";
 import { CallToAction } from "@/components/sections/CallToAction";
 import { Container } from "@/components/layout/Container";
@@ -17,10 +18,7 @@ import { Timeline } from "@/components/sections/Timeline";
 import { PhotoPlaceholder, PlaceholderBadge } from "@/components/ui/Placeholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: `Praveen Sahni is a Chartered Accountant and serving CFO with ${yearsOfExperience} years in finance, 20 of them in listed manufacturing companies.`,
-};
+export const metadata: Metadata = pageMetadata({ path: "/about", ...pageSeo["/about"] });
 
 export default function AboutPage() {
   return (

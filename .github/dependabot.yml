@@ -17,6 +17,12 @@ updates:
       # eslint-config-next's plugins do not support ESLint 10 yet.
       - dependency-name: eslint
         update-types: ["version-update:semver-major"]
+      # typescript-eslint (via eslint-config-next) supports TypeScript <6.1 only.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # Must match the Node major in .nvmrc and package.json engines; bump them together.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   # Python tooling (pre-commit) managed by uv.
   - package-ecosystem: uv
@@ -27,6 +33,9 @@ updates:
     open-pull-requests-limit: 3
     commit-message:
       prefix: "build"
+    groups:
+      python-tooling:
+        patterns: ["*"]
 
   # Versions of the actions used in .github/workflows.
   - package-ecosystem: github-actions
@@ -37,3 +46,7 @@ updates:
     open-pull-requests-limit: 3
     commit-message:
       prefix: "ci"
+    # One PR per week for all action bumps instead of one per action.
+    groups:
+      actions:
+        patterns: ["*"]

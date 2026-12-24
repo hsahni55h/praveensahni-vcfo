@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageSeo } from "@content/seo";
+import { pageMetadata } from "@/lib/metadata";
 import { Clock, MapPin } from "lucide-react";
 import { contactCopy, placeholders } from "@content/pages";
 import { siteConfig } from "@content/site";
@@ -7,10 +9,7 @@ import { ContactForm } from "@/components/sections/ContactForm";
 import { ContactOptions } from "@/components/sections/ContactOptions";
 import { PageHeader } from "@/components/sections/PageHeader";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Request a consultation about Virtual CFO, CA or government subsidy services.",
-};
+export const metadata: Metadata = pageMetadata({ path: "/contact", ...pageSeo["/contact"] });
 
 export default function ContactPage() {
   const { email, whatsapp, phone, bookingUrl, location, hours } = siteConfig.contact;

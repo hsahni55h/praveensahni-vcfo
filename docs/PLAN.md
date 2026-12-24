@@ -97,8 +97,15 @@ praveensahni-vcfo/
 
 ## 5. CI/CD
 
-**On every PR (`ci.yml`):** cached pnpm and uv installs; lint, typecheck and unit tests in parallel;
-`next build`; Playwright against the built app; Lighthouse CI; dependency audit. All must pass to merge.
+**On every PR and every push to `main`** (`ci.yml`, called from `deploy.yml`): pinned Node 22 and cached pnpm;
+lint, typecheck, Prettier check and unit tests; `next build`; Playwright against the built app
+(every route, axe accessibility, console and hydration errors, no horizontal overflow from 320px to 1440px,
+Services menu), with cached browsers. `security.yml` adds gitleaks, a production dependency audit and CodeQL.
+All must pass to merge (branch protection on `main`, no force pushes). Lighthouse CI is still to do (Step 6).
+
+**Dependencies:** Dependabot opens grouped weekly PRs (npm minor/patch, GitHub Actions, Python tooling).
+Majors that the toolchain does not support yet are ignored with a reason in `.github/dependabot.yml`:
+ESLint 10, TypeScript 7 and `@types/node` above the Node major in `.nvmrc`.
 
 **Deploy (`deploy.yml`), driven from GitHub Actions so CI is a hard gate:**
 
@@ -112,7 +119,7 @@ praveensahni-vcfo/
 
 ## 6. Delivery steps
 
-Each step ends with something verifiable, then a pause for review.
+Each step ends with something verifiable, then a pause for review. Status: Steps 1 to 4 are done and live on the Vercel production URL. Step 6 is partly done (per-page metadata and canonical URLs, an Open Graph image, sitemap, robots, 404).
 
 1. **Foundation.** Scaffold Next.js, strict TypeScript, Tailwind, lint/format/test configs, uv and pre-commit, README.
    Done when `pnpm dev` runs and all checks pass locally.
