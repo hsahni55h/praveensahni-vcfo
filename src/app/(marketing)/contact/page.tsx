@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/sections/PageHeader";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Request a consultation about Virtual CFO or CA services.",
+  description: "Request a consultation about Virtual CFO, CA or government subsidy services.",
 };
 
 export default function ContactPage() {
@@ -48,9 +48,7 @@ export default function ContactPage() {
                   <DetailIcon aria-hidden="true" className="text-accent mt-0.5 h-5 w-5 shrink-0" />
                   <div>
                     <h3 className="font-semibold">{title}</h3>
-                    <p
-                      className={value ? "text-ink mt-1 text-sm" : "text-muted mt-1 text-sm italic"}
-                    >
+                    <p className={value ? "text-ink mt-1 text-sm" : "text-muted mt-1 text-sm"}>
                       {value ?? placeholders.details}
                     </p>
                   </div>

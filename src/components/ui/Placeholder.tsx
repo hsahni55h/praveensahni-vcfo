@@ -16,7 +16,7 @@ export function PhotoPlaceholder({
       role="img"
       aria-label={placeholders.photo}
       className={cn(
-        "flex aspect-[4/5] w-full flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed",
+        "flex aspect-[4/5] w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed",
         dark ? "border-white/25 bg-white/5 text-white/60" : "border-brand/20 bg-surface text-muted",
         className,
       )}

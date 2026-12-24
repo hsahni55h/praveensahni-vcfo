@@ -31,14 +31,14 @@ export default function HowWeWorkPage() {
             eyebrow={howWeWorkCopy.models.eyebrow}
             title={howWeWorkCopy.models.title}
           />
-          <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-6 lg:grid-cols-3">
             {engagementModels.map((model, index) => (
               <li
                 key={model.title}
                 className={
                   index === 0
-                    ? "card-lift bg-brand on-dark ledger flex flex-col rounded-3xl p-7 text-white sm:p-8"
-                    : "card-lift border-line hover:border-accent/40 flex flex-col rounded-3xl border bg-white p-7 sm:p-8"
+                    ? "card-lift bg-brand on-dark flex flex-col rounded-2xl p-7 text-white sm:p-8"
+                    : "card-lift border-line hover:border-accent/40 flex flex-col rounded-2xl border bg-white p-7 sm:p-8"
                 }
               >
                 <p
@@ -46,7 +46,7 @@ export default function HowWeWorkPage() {
                 >
                   {model.bestFor}
                 </p>
-                <h3 className="mt-3 font-serif text-2xl font-semibold">{model.title}</h3>
+                <h3 className="mt-3 text-2xl font-semibold">{model.title}</h3>
                 <p
                   className={`mt-3 leading-relaxed ${index === 0 ? "text-white/80" : "text-muted"}`}
                 >

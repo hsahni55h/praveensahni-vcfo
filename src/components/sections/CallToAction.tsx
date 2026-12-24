@@ -7,10 +7,10 @@ import { Container } from "@/components/layout/Container";
 /** Full-width dark band that closes most pages. */
 export function CallToAction() {
   return (
-    <section className="bg-night on-dark ledger">
+    <section className="bg-night on-dark">
       <Container className="grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance text-white sm:text-5xl">
+          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance text-white sm:text-4xl">
             {ctaCopy.title}
           </h2>
           <p className="mt-5 max-w-xl text-lg text-white/75">{ctaCopy.text}</p>

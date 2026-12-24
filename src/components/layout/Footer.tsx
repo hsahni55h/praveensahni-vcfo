@@ -72,7 +72,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-night on-dark ledger pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-white md:pb-0">
+    <footer className="bg-night on-dark pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-white md:pb-0">
       <Container className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Logo tone="dark" />
@@ -91,7 +91,7 @@ export function Footer() {
                 ) : value ? (
                   <span className="text-white/80">{value}</span>
                 ) : (
-                  <span className="text-white/50 italic">
+                  <span className="text-white/50">
                     {label} · {placeholders.details.toLowerCase()}
                   </span>
                 )}

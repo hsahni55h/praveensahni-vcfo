@@ -1,12 +1,9 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
-@import "@fontsource-variable/fraunces";
-@import "@fontsource-variable/fraunces/wght-italic.css";
 
 /* Design tokens. Change colours and fonts here; components use these names. */
 @theme {
   --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
 
   --color-ink: #0b1424;
   --color-muted: #5b5448;
@@ -42,10 +39,11 @@ body {
 
 /* In the base layer so utilities such as font-sans can still override them. */
 @layer base {
+  /* One typeface everywhere; headings differ by weight and size only. */
   h1,
-  h2 {
-    font-family: var(--font-serif);
-    font-optical-sizing: auto;
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
   }
 
   /* Keep anchored sections clear of the sticky header. */
@@ -63,29 +61,6 @@ body {
   outline-color: var(--color-accent-bright);
 }
 
-/* Faint ledger lines for dark bands: horizontal rules plus a double margin rule. */
-.ledger {
-  background-image:
-    linear-gradient(
-      to right,
-      transparent calc(var(--ledger-margin, 8%) - 1px),
-      rgb(217 180 90 / 0.1) calc(var(--ledger-margin, 8%) - 1px),
-      rgb(217 180 90 / 0.1) var(--ledger-margin, 8%),
-      transparent var(--ledger-margin, 8%),
-      transparent calc(var(--ledger-margin, 8%) + 3px),
-      rgb(217 180 90 / 0.1) calc(var(--ledger-margin, 8%) + 3px),
-      rgb(217 180 90 / 0.1) calc(var(--ledger-margin, 8%) + 4px),
-      transparent calc(var(--ledger-margin, 8%) + 4px)
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 31px,
-      rgb(255 255 255 / 0.045) 31px,
-      rgb(255 255 255 / 0.045) 32px
-    );
-}
-
 /* Gentle lift for cards. Transform only runs when motion is allowed. */
 .card-lift {
   transition:
@@ -99,20 +74,6 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .card-lift:hover {
     transform: translateY(-4px);
-  }
-
-  /* Sections fade and slide in on scroll. Only sections below the fold are marked
-     pending (by RevealOnScroll), so content is never hidden without JavaScript. */
-  [data-reveal="pending"] {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  [data-reveal="shown"] {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 0.7s ease,
-      transform 0.7s ease;
   }
 }
 

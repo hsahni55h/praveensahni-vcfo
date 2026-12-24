@@ -29,9 +29,13 @@ describe("Header", () => {
       "href",
       "/services#virtual-cfo",
     );
-    expect(screen.getByRole("link", { name: /^ca services/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /^ca & compliance/i })).toHaveAttribute(
       "href",
       "/services#ca-services",
+    );
+    expect(screen.getByRole("link", { name: /^subsidies & incentives/i })).toHaveAttribute(
+      "href",
+      "/services#subsidies",
     );
 
     await user.keyboard("{Escape}");
@@ -58,7 +62,8 @@ describe("Header", () => {
     expect(screen.getByRole("button", { name: "Close" })).toHaveAttribute("aria-expanded", "true");
     const mobile = screen.getByRole("navigation", { name: "Mobile" });
     expect(mobile).toHaveTextContent("Virtual CFO");
-    expect(mobile).toHaveTextContent("CA services");
+    expect(mobile).toHaveTextContent("CA & compliance");
+    expect(mobile).toHaveTextContent("Subsidies & incentives");
   });
 
   it("closes the mobile menu on Escape", async () => {

@@ -5,6 +5,7 @@ import {
   aboutParagraphs,
   personalQuote,
   qualifications,
+  selectedResults,
   values,
   yearsOfExperience,
 } from "@content/profile";
@@ -18,7 +19,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `Praveen Sahni is a Chartered Accountant with ${yearsOfExperience} years of finance leadership in manufacturing.`,
+  description: `Praveen Sahni is a Chartered Accountant and serving CFO with ${yearsOfExperience} years in finance, 20 of them in listed manufacturing companies.`,
 };
 
 export default function AboutPage() {
@@ -36,11 +37,7 @@ export default function AboutPage() {
             <figure className="border-accent mt-10 max-w-xl border-l-4 pl-6">
               <Quote aria-hidden="true" className="text-accent h-7 w-7" />
               <blockquote
-                className={
-                  personalQuote
-                    ? "text-ink mt-3 font-serif text-xl"
-                    : "text-muted mt-3 font-serif text-xl italic"
-                }
+                className={personalQuote ? "text-ink mt-3 text-xl" : "text-muted mt-3 text-lg"}
               >
                 {personalQuote ?? aboutCopy.quotePlaceholder}
               </blockquote>
@@ -77,22 +74,29 @@ export default function AboutPage() {
 
       <section className="bg-surface py-20 sm:py-24">
         <Container>
+          <SectionHeading eyebrow={aboutCopy.results.eyebrow} title={aboutCopy.results.title} />
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {selectedResults.map((result) => (
+              <li key={result.figure} className="border-line rounded-2xl border bg-white p-7">
+                <p className="text-brand text-3xl font-bold tracking-tight">{result.figure}</p>
+                <p className="text-muted mt-2 text-sm leading-relaxed">{result.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section className="py-20 sm:py-24">
+        <Container>
           <SectionHeading
             eyebrow={aboutCopy.qualifications.eyebrow}
             title={aboutCopy.qualifications.title}
           />
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {qualifications.map((item) => (
-              <li
-                key={item.title}
-                className="card-lift border-line hover:border-accent/40 rounded-2xl border bg-white p-7"
-              >
+              <li key={item.title} className="border-line rounded-2xl border bg-white p-7">
                 <h3 className="text-lg font-semibold">{item.title}</h3>
-                {"placeholder" in item && item.placeholder ? (
-                  <PlaceholderBadge className="mt-3">{item.detail}</PlaceholderBadge>
-                ) : (
-                  <p className="text-muted mt-2 text-sm">{item.detail}</p>
-                )}
+                <p className="text-muted mt-2 text-sm">{item.detail}</p>
               </li>
             ))}
           </ul>
@@ -110,7 +114,7 @@ export default function AboutPage() {
           <SectionHeading eyebrow={aboutCopy.values.eyebrow} title={aboutCopy.values.title} />
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((value) => (
-              <li key={value.title} className="border-accent border-t-2 bg-white p-7">
+              <li key={value.title} className="border-line rounded-2xl border bg-white p-7">
                 <h3 className="text-lg font-semibold">{value.title}</h3>
                 <p className="text-muted mt-2 text-sm leading-relaxed">{value.text}</p>
               </li>

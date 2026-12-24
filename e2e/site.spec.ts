@@ -19,6 +19,22 @@ for (const { path, heading } of pages) {
       await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
     });
 
+    test("loads without console errors or hydration warnings", async ({ page }) => {
+      const problems: string[] = [];
+      page.on("console", (message) => {
+        if (message.type() === "error" || /hydrat/i.test(message.text())) {
+          problems.push(message.text());
+        }
+      });
+      page.on("pageerror", (error) => problems.push(error.message));
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      // Scroll through so every reveal and count-up runs.
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await page.waitForTimeout(300);
+      expect(problems).toEqual([]);
+    });
+
     test("has no automatically detectable accessibility violations", async ({ page }) => {
       // Reduced motion keeps every section visible, so axe checks the whole page.
       await page.emulateMedia({ reducedMotion: "reduce" });
@@ -92,23 +108,25 @@ test("visitor can navigate from home to services via the header", async ({ page,
   await expect(page.getByRole("heading", { level: 1, name: /^services$/i })).toBeVisible();
 });
 
-test("Services dropdown leads to the CA services section", async ({ page, isMobile }) => {
+test("Services dropdown leads to the subsidies section", async ({ page, isMobile }) => {
   await page.goto("/");
   if (isMobile) {
     await page.getByRole("button", { name: "Menu" }).click();
     await page
       .getByRole("navigation", { name: "Mobile" })
-      .getByRole("link", { name: "CA services" })
+      .getByRole("link", { name: "Subsidies & incentives" })
       .click();
   } else {
     await page.getByRole("button", { name: "Services menu" }).click();
     await page
       .getByRole("navigation", { name: "Main" })
-      .getByRole("link", { name: /^CA services/ })
+      .getByRole("link", { name: /^Subsidies & incentives/ })
       .click();
   }
-  await expect(page).toHaveURL(/\/services#ca-services$/);
-  await expect(page.getByRole("heading", { level: 2, name: "CA services" })).toBeInViewport();
+  await expect(page).toHaveURL(/\/services#subsidies$/);
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Government subsidies & incentives" }),
+  ).toBeInViewport();
 });
 
 test("unknown pages show the not-found page", async ({ page }) => {

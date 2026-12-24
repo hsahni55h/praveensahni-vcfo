@@ -5,17 +5,22 @@ import { siteConfig } from "@content/site";
 import { describe, expect, it } from "vitest";
 
 describe("content", () => {
-  it("gives every service a unique slug, a summary and at least three points", () => {
+  it("gives every service a unique slug, a summary and two or three points", () => {
     const slugs = services.map((service) => service.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const service of services) {
       expect(service.summary.length).toBeGreaterThan(10);
-      expect(service.points.length).toBeGreaterThanOrEqual(3);
+      expect(service.points.length).toBeGreaterThanOrEqual(2);
+      expect(service.points.length).toBeLessThanOrEqual(3);
     }
   });
 
-  it("has both practice tracks, Virtual CFO first, each with services", () => {
-    expect(serviceTracks.map((track) => track.id)).toEqual(["virtual-cfo", "ca-services"]);
+  it("has the three service groups, Virtual CFO first, each with services", () => {
+    expect(serviceTracks.map((track) => track.id)).toEqual([
+      "virtual-cfo",
+      "ca-services",
+      "subsidies",
+    ]);
     for (const track of serviceTracks) {
       expect(track.services.length).toBeGreaterThanOrEqual(4);
     }
@@ -47,7 +52,7 @@ describe("content", () => {
 
   it("has profile facts and FAQs filled in", () => {
     expect(credentials.length).toBe(4);
-    expect(industries.length).toBe(6);
+    expect(industries.length).toBe(5);
     expect(featuredFaqs.length).toBe(4);
     expect(faqs.length).toBeGreaterThan(featuredFaqs.length);
   });

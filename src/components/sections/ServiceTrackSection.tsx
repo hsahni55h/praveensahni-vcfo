@@ -30,7 +30,7 @@ export function ServiceTrackSection({
           />
           <PlaceholderBadge className="self-start sm:self-auto">Draft copy</PlaceholderBadge>
         </div>
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {track.services.map((service) => (
             <li
               key={service.slug}

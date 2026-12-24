@@ -3,41 +3,58 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
+const keyframes: Keyframe[] = [
+  { opacity: 0, transform: "translateY(24px)" },
+  { opacity: 1, transform: "none" },
+];
+
 /**
- * Fades page sections in as they scroll into view. Only sections that start below the
- * fold are hidden, and only once JavaScript runs, so content is never lost without it.
- * The styles live in globals.css and are skipped under prefers-reduced-motion.
+ * Fades page sections in as they scroll into view. It uses the Web Animations API rather
+ * than attributes or classes, so the server-rendered HTML is never changed (no hydration
+ * mismatch) and content stays visible without JavaScript or with reduced motion.
  */
 export function RevealOnScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Without these APIs (old browsers, tests) the final values simply stay in place.
-    if (typeof IntersectionObserver === "undefined" || typeof window.matchMedia !== "function") {
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      typeof window.matchMedia !== "function" ||
+      typeof Element.prototype.animate !== "function"
+    ) {
       return;
     }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>("#main section:not(section section)"),
-    ).filter((section) => section.getBoundingClientRect().top > window.innerHeight * 0.9);
 
+    const animations = new Map<Element, Animation>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          (entry.target as HTMLElement).dataset.reveal = "shown";
+          animations.get(entry.target)?.play();
           observer.unobserve(entry.target);
         }
       },
       { rootMargin: "0px 0px -8% 0px" },
     );
+
+    // Only sections that start below the fold; anything already on screen stays put.
+    const sections = document.querySelectorAll<HTMLElement>("#main section:not(section section)");
     for (const section of sections) {
-      section.dataset.reveal = "pending";
+      if (section.getBoundingClientRect().top <= window.innerHeight * 0.9) continue;
+      const animation = section.animate(keyframes, {
+        duration: 700,
+        easing: "ease-out",
+        fill: "backwards",
+      });
+      animation.pause();
+      animations.set(section, animation);
       observer.observe(section);
     }
+
     return () => {
       observer.disconnect();
-      for (const section of sections) section.dataset.reveal = "shown";
+      for (const animation of animations.values()) animation.cancel();
     };
   }, [pathname]);
 

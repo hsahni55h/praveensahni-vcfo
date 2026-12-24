@@ -9,7 +9,7 @@ import { ServiceTrackSection } from "@/components/sections/ServiceTrackSection";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Virtual CFO services (planning, MIS, cash flow, costing, funding, controls) and CA services (income tax, GST, audit, ROC compliance, bookkeeping, certifications).",
+    "Virtual CFO and advisory, CA and compliance services (tax, GST, audit, ROC), and government subsidies and incentives.",
 };
 
 export default function ServicesPage() {
@@ -27,7 +27,7 @@ export default function ServicesPage() {
               href={`#${track.id}`}
               className="border-line text-ink hover:border-accent hover:text-accent inline-flex min-h-11 items-center rounded-full border bg-white px-5 text-sm font-semibold"
             >
-              {track.title}
+              {track.label}
             </Link>
           ))}
         </nav>

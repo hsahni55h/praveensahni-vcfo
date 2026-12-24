@@ -69,7 +69,7 @@ export function ContactOptions({ email, whatsapp, phone, bookingUrl }: Props) {
               {link.label}
             </a>
           ) : (
-            <p className="text-muted mt-3 text-sm italic">{placeholders.details}</p>
+            <p className="text-muted mt-3 text-sm">{placeholders.details}</p>
           )}
         </li>
       ))}

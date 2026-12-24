@@ -22,7 +22,7 @@ export function Logo({
       <span
         aria-hidden="true"
         className={cn(
-          "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-serif text-lg font-semibold",
+          "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-semibold",
           dark ? "text-night bg-accent-bright" : "bg-brand text-accent-bright",
         )}
       >
@@ -31,7 +31,7 @@ export function Logo({
       <span className="flex flex-col leading-tight">
         <span
           className={cn(
-            "font-serif text-base font-semibold whitespace-nowrap sm:text-lg",
+            "text-base font-semibold whitespace-nowrap sm:text-lg",
             dark ? "text-white" : "text-brand",
           )}
         >

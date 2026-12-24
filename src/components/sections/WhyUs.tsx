@@ -11,13 +11,13 @@ export function WhyUs() {
     <section className="bg-surface py-20 sm:py-24">
       <Container>
         <SectionHeading eyebrow={homeCopy.whyUs.eyebrow} title={homeCopy.whyUs.title} />
-        <ul className="mt-12 grid gap-6 md:grid-cols-3">
+        <ul className="mt-10 grid gap-6 md:grid-cols-3">
           {whyUs.map((point, index) => {
             const PointIcon = icons[index % icons.length];
             return (
               <li
                 key={point.title}
-                className="card-lift border-line hover:border-accent/40 rounded-2xl border bg-white p-8"
+                className="card-lift border-line hover:border-accent/40 rounded-2xl border bg-white p-7"
               >
                 <span className="bg-accent-soft text-accent flex h-12 w-12 items-center justify-center rounded-xl">
                   <PointIcon aria-hidden="true" className="h-6 w-6" strokeWidth={1.75} />

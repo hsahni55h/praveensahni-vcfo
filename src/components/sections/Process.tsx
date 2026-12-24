@@ -15,11 +15,14 @@ export function Process({ eyebrow, title, steps, className }: Props) {
       <Container>
         <SectionHeading eyebrow={eyebrow} title={title} />
         <ol
-          className={`mt-12 grid gap-8 md:grid-cols-2 ${steps.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}
+          className={`mt-10 grid gap-8 md:grid-cols-2 ${steps.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}
         >
           {steps.map((step, index) => (
-            <li key={step.title} className="border-accent border-t-2 pt-6">
-              <span className="text-accent font-serif text-4xl font-semibold" aria-hidden="true">
+            <li key={step.title} className="border-line border-t pt-6">
+              <span
+                className="text-accent text-sm font-semibold tracking-widest"
+                aria-hidden="true"
+              >
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-3 text-lg font-semibold">

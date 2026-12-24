@@ -1,5 +1,5 @@
 /** Headings and short copy for each page. DRAFT: to be reviewed with Praveen. */
-import { yearsOfExperience } from "./profile";
+import { currentRole, yearsOfExperience } from "./profile";
 
 export const placeholders = {
   photo: "Photo coming soon",
@@ -11,16 +11,17 @@ export const homeCopy = {
   hero: {
     /** Shown first and largest, so visitors see the person before the firm. */
     personName: "CA Praveen Sahni",
-    signatureNote: "Chartered Accountant since 1998",
+    /** Short line under the name: who he is today. */
+    roleNote: `Chartered Accountant since 1998 · Currently ${currentRole.title}, ${currentRole.company}`,
     headline: "A seasoned CFO for your business, without the full-time cost.",
-    intro: `Virtual CFO and Chartered Accountant services from Praveen Sahni, a CA with ${yearsOfExperience} years of finance leadership in manufacturing and listed companies.`,
+    intro: `Virtual CFO, CA and government subsidy services from Praveen Sahni, a serving CFO with ${yearsOfExperience} years in finance, 20 of them in listed manufacturing companies.`,
     whatsappLabel: "WhatsApp",
   },
   tracks: {
     eyebrow: "What we do",
-    title: "Two ways we can help",
+    title: "How we can help",
     description:
-      "Most clients start with one and add the other as they grow. Both are handled personally.",
+      "Most clients start with one area and add others as they grow. All of it is handled personally.",
     linkLabel: "Explore",
   },
   whyUs: { eyebrow: "Why work with us", title: "Experience you can lean on" },
@@ -45,8 +46,9 @@ export const aboutCopy = {
     "A Chartered Accountant who has spent his career inside the finance function of manufacturing businesses.",
   quotePlaceholder: "A short quote from Praveen, in his own words, will go here.",
   storyTitle: "His story",
-  timeline: { eyebrow: "Career", title: "Career timeline", note: "Career details coming soon." },
-  qualifications: { eyebrow: "Credentials", title: "Qualifications and memberships" },
+  timeline: { eyebrow: "Career", title: "Career timeline" },
+  results: { eyebrow: "Track record", title: "Selected results" },
+  qualifications: { eyebrow: "Credentials", title: "Education and qualifications" },
   industries: { eyebrow: "Industries", title: "Industries he knows from the inside" },
   values: { eyebrow: "Approach", title: "How we work with clients" },
 } as const;
@@ -55,7 +57,7 @@ export const servicesCopy = {
   eyebrow: "Services",
   title: "Services",
   intro:
-    "One practice, two tracks. Take a single service or a broader role; the scope is agreed upfront and reviewed as your business grows.",
+    "Virtual CFO and advisory, CA and compliance work, and government subsidies and incentives. Take a single service or a broader role; the scope is agreed upfront.",
 } as const;
 
 export const howWeWorkCopy = {
@@ -77,7 +79,17 @@ export const contactCopy = {
     title: "Request a consultation",
     notLive: "This form is a preview and is not sending messages yet. It will be switched on soon.",
     submit: "Send request",
-    serviceOptions: ["Virtual CFO", "Income tax", "GST", "Audit", "Other"],
+    serviceOptions: [
+      "Virtual CFO",
+      "Funding and banking",
+      "Income tax",
+      "GST",
+      "Audit",
+      "Company and ROC compliance",
+      "Government subsidies and incentives",
+      "Personal tax (individuals)",
+      "Other",
+    ],
   },
   channels: { title: "Other ways to reach us" },
   location: { title: "Location", hoursTitle: "Working hours (IST)" },

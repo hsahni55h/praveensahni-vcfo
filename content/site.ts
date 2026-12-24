@@ -15,7 +15,7 @@ export const siteConfig = {
   name,
   tagline,
   title: `${name} | ${tagline}`,
-  description: `Virtual CFO and Chartered Accountant services from a CA with ${yearsOfExperience} years of experience in manufacturing and listed companies.`,
+  description: `Virtual CFO, Chartered Accountant and government subsidy services from a CA with ${yearsOfExperience} years of experience in manufacturing and listed companies.`,
   // Filled in once confirmed. Never invent these. Anything left undefined shows as "coming soon".
   contact: {
     email: undefined as string | undefined,
@@ -39,9 +39,14 @@ export const siteConfig = {
           description: "Planning, reporting, cash and funding",
         },
         {
-          label: "CA services",
+          label: "CA & compliance",
           href: "/services#ca-services",
           description: "Tax, GST, audit and compliance",
+        },
+        {
+          label: "Subsidies & incentives",
+          href: "/services#subsidies",
+          description: "Government subsidies, export and state incentives",
         },
       ],
     },
@@ -51,7 +56,8 @@ export const siteConfig = {
   footer: {
     services: [
       { label: "Virtual CFO", href: "/services#virtual-cfo" },
-      { label: "CA services", href: "/services#ca-services" },
+      { label: "CA & compliance", href: "/services#ca-services" },
+      { label: "Subsidies & incentives", href: "/services#subsidies" },
     ],
     firm: [
       { label: "About", href: "/about" },

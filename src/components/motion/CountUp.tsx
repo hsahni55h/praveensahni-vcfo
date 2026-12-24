@@ -7,11 +7,13 @@ const DURATION_MS = 1400;
 /**
  * Counts a whole number up when it scrolls into view. The final value is rendered on the
  * server and kept for screen readers, so nothing depends on the animation running.
- * Non-numeric values (e.g. "CFO") are shown as they are.
+ * A trailing "+" is kept (e.g. "100+"). Other non-numeric values are shown as they are.
  */
 export function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const target = /^\d+$/.test(value) ? Number(value) : null;
+  const match = /^(\d+)(\+?)$/.exec(value);
+  const target = match ? Number(match[1]) : null;
+  const suffix = match ? match[2] : "";
 
   useEffect(() => {
     const el = ref.current;
@@ -30,13 +32,13 @@ export function CountUp({ value }: { value: string }) {
       const tick = (now: number) => {
         const progress = Math.min((now - began) / DURATION_MS, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = String(Math.round(start + (target - start) * eased));
+        el.textContent = `${Math.round(start + (target - start) * eased)}${suffix}`;
         if (progress < 1) frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
     };
 
-    el.textContent = String(start);
+    el.textContent = `${start}${suffix}`;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -52,7 +54,7 @@ export function CountUp({ value }: { value: string }) {
       cancelAnimationFrame(frame);
       el.textContent = value;
     };
-  }, [target, value]);
+  }, [target, suffix, value]);
 
   return (
     <>

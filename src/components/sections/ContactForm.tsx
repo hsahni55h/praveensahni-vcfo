@@ -16,7 +16,7 @@ export function ContactForm() {
       id="consultation"
       aria-labelledby="consultation-title"
       aria-describedby="form-status"
-      className="border-line rounded-3xl border bg-white p-6 shadow-sm sm:p-10"
+      className="border-line rounded-2xl border bg-white p-6 shadow-sm sm:p-10"
     >
       <h2 id="consultation-title" className="text-2xl font-semibold sm:text-3xl">
         {form.title}

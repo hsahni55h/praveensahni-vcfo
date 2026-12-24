@@ -11,7 +11,7 @@ export const faqs: readonly Faq[] = [
   {
     question: "Do you also handle tax, GST and audit work?",
     answer:
-      "Yes. Alongside virtual CFO work, the practice offers Chartered Accountant services: income tax, GST, audit and assurance, company compliance, bookkeeping and certifications.",
+      "Yes. Alongside virtual CFO work, the practice offers Chartered Accountant services: income tax, transfer pricing, GST, audit and assurance, company and ROC compliance, bookkeeping, personal tax and certifications.",
     featured: true,
   },
   {
@@ -25,6 +25,16 @@ export const faqs: readonly Faq[] = [
     answer:
       "Most work happens online through calls, shared documents and WhatsApp. In-person meetings can be arranged where they genuinely help.",
     featured: true,
+  },
+  {
+    question: "Can you help us claim government subsidies and incentives?",
+    answer:
+      "Yes. This includes central and state capital and interest subsidies such as TUFS and state industrial policy incentives, export incentives like duty drawback, road tax and other state claims, and EPCG licence compliance and export obligation tracking.",
+  },
+  {
+    question: "Can you help us raise a loan or project funding?",
+    answer:
+      "Yes. Support covers project reports and CMA data, bank and lender discussions, debt syndication and credit rating agency liaison, based on years of doing this inside listed companies.",
   },
   {
     question: "What size of business do you work with?",

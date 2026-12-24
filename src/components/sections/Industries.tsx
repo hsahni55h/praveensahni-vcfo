@@ -16,9 +16,9 @@ export function Industries({ eyebrow, title, description, variant = "band" }: Pr
       <section className="py-20 sm:py-24">
         <Container>
           <SectionHeading eyebrow={eyebrow} title={title} description={description} />
-          <ul className="border-line bg-line mt-12 grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {industries.map((industry) => (
-              <li key={industry.name} className="hover:bg-surface bg-white p-7 transition-colors">
+              <li key={industry.name} className="border-line rounded-2xl border bg-white p-7">
                 <h3 className="text-lg font-semibold">{industry.name}</h3>
                 <p className="text-muted mt-2 text-sm leading-relaxed">{industry.text}</p>
               </li>
@@ -30,19 +30,16 @@ export function Industries({ eyebrow, title, description, variant = "band" }: Pr
   }
 
   return (
-    <section className="bg-brand on-dark ledger py-20 sm:py-24">
+    <section className="bg-brand on-dark py-20 sm:py-24">
       <Container>
         <SectionHeading eyebrow={eyebrow} title={title} description={description} tone="dark" />
-        <ul className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {industries.map((industry, index) => (
             <li
               key={industry.name}
-              className="card-lift hover:border-accent-bright/50 flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 px-5 py-5"
+              className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 px-5 py-5"
             >
-              <span
-                className="text-accent-bright font-serif text-2xl font-semibold"
-                aria-hidden="true"
-              >
+              <span className="text-accent-bright text-lg font-semibold" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span className="font-medium text-white">{industry.name}</span>
