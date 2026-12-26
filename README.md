@@ -43,17 +43,19 @@ All text and data shown on the site lives in `content/`. Components only render 
 | To change…                                                | Edit                    |
 | --------------------------------------------------------- | ----------------------- |
 | Firm name, tagline, navigation, footer, contact details   | `content/site.ts`       |
-| Services: the two tracks, their categories and services   | `content/services.ts`   |
+| Service areas: titles, taglines, groups, client benefit   | `content/services.ts`   |
+| Sample management dashboard tiles and label               | `content/dashboard.ts`  |
+| What management gains, five-step approach, why us         | `content/approach.ts`   |
 | Experience, career timeline, results, qualifications      | `content/profile.ts`    |
 | Headings and intros on each page, contact form options    | `content/pages.ts`      |
 | Engagement models and fees note (How we work)             | `content/engagement.ts` |
-| Questions and answers (`featured: true` shows on Home)    | `content/faq.ts`        |
+| Questions and answers (How we work FAQ)                   | `content/faq.ts`        |
 | Privacy, Terms and Disclaimer text                        | `content/legal.ts`      |
 | Page titles and descriptions for Google and link previews | `content/seo.ts`        |
 
 Common edits:
 
-- **Add a service:** add an entry (`slug`, `title`, `summary`, 2–3 `points`, `icon`) to a category in `content/services.ts`. It appears on the Services page, in the header Services menu and in the mobile menu automatically, linked at `/services#<slug>`. New icons are mapped in `src/components/ui/Icon.tsx`.
+- **Add or edit a service area:** add an entry (`slug`, `title`, `tagline`, `intro`, `keyPoints`, `groups`, `clientBenefit`, `icon`) to `serviceAreas` in `content/services.ts`. It gets its own page at `/services/<slug>`, a card on Home and the Services page, an entry in the header menu, footer and contact form, a sitemap entry and SEO metadata, all automatically. New icons are mapped in `src/components/ui/Icon.tsx`.
 - **Add contact details:** fill in the empty fields in `siteConfig.contact` (`content/site.ts`). The WhatsApp button, phone action bar and contact cards switch from placeholders to live links on their own.
 - **Change years of experience:** update `yearsOfExperience` in `content/profile.ts`; every page uses that one value.
 

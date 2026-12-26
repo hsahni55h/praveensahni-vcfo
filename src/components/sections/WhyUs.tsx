@@ -1,24 +1,22 @@
-import { Briefcase, Factory, UserRound } from "lucide-react";
+import { Briefcase, Cpu, Layers, Lightbulb, RefreshCw, Search } from "lucide-react";
+import { whyUs } from "@content/approach";
 import { homeCopy } from "@content/pages";
-import { whyUs } from "@content/profile";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const icons = [Briefcase, Factory, UserRound];
+// One icon per point, in the same order as `whyUs`.
+const icons = [Briefcase, Search, Lightbulb, RefreshCw, Layers, Cpu];
 
 export function WhyUs() {
   return (
-    <section className="bg-surface py-20 sm:py-24">
+    <section className="py-20 sm:py-24">
       <Container>
         <SectionHeading eyebrow={homeCopy.whyUs.eyebrow} title={homeCopy.whyUs.title} />
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+        <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {whyUs.map((point, index) => {
             const PointIcon = icons[index % icons.length];
             return (
-              <li
-                key={point.title}
-                className="card-lift border-line hover:border-accent/40 rounded-2xl border bg-white p-7"
-              >
+              <li key={point.title} className="border-line rounded-2xl border bg-white p-7">
                 <span className="bg-accent-soft text-accent flex h-12 w-12 items-center justify-center rounded-xl">
                   <PointIcon aria-hidden="true" className="h-6 w-6" strokeWidth={1.75} />
                 </span>

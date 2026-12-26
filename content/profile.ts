@@ -47,25 +47,6 @@ export const selectedResults = [
   { figure: "TUFS", text: "subsidy and state incentive recoveries that improved project returns" },
 ] as const;
 
-/** Placeholder until Praveen provides a quote in his own words. */
-export const personalQuote: string | undefined = undefined;
-
-// DRAFT copy.
-export const whyUs = [
-  {
-    title: "Senior experience",
-    text: `${yearsOfExperience} years in finance, 20 of them in listed companies, and a serving CFO today. You get judgement that has been tested, not a junior learning on your books.`,
-  },
-  {
-    title: "Industry depth",
-    text: "Decades inside manufacturing businesses across five industries. Your costing, margins and working capital are familiar ground.",
-  },
-  {
-    title: "Personal attention",
-    text: "You work directly with the Chartered Accountant himself, not a rotating team. One person who knows your business.",
-  },
-] as const;
-
 /** Career history from his CV. One short highlight per role. */
 export const careerTimeline = [
   {
@@ -135,20 +116,4 @@ export const values = [
   { title: "Accuracy", text: "Numbers you can sign, file and make decisions on." },
   { title: "Confidentiality", text: "Your financial information stays between us." },
   { title: "Plain language", text: "Finance explained without jargon, so you can act on it." },
-] as const;
-
-// DRAFT copy.
-export const processSteps = [
-  {
-    title: "A conversation",
-    text: "A short call to understand your business, your numbers and where finance is getting in the way.",
-  },
-  {
-    title: "A clear scope",
-    text: "We agree what you need, how often, and what good looks like, before any work starts.",
-  },
-  {
-    title: "A steady rhythm",
-    text: "Regular reviews, honest reporting and practical recommendations you can act on.",
-  },
 ] as const;

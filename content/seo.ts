@@ -1,14 +1,18 @@
 import { yearsOfExperience } from "./profile";
+import { serviceAreaHref, serviceAreas } from "./services";
+
+type Seo = { title: string | undefined; description: string };
 
 /**
  * Search and social-sharing text for each page: the browser tab title and the summary
- * shown by Google, WhatsApp and LinkedIn. Legal pages take theirs from content/legal.ts.
+ * shown by Google, WhatsApp and LinkedIn. Service area pages take theirs from
+ * content/services.ts; legal pages from content/legal.ts.
  */
-export const pageSeo = {
+const staticPageSeo = {
   "/": {
     // The home page uses the site title from content/site.ts.
     title: undefined,
-    description: `Virtual CFO and Chartered Accountant services from CA Praveen Sahni: ${yearsOfExperience} years in finance, 20 of them in listed companies.`,
+    description: `Strategic Virtual CFO and business advisory for manufacturing and growing businesses, from CA Praveen Sahni: ${yearsOfExperience} years in finance.`,
   },
   "/about": {
     title: "About",
@@ -17,15 +21,28 @@ export const pageSeo = {
   "/services": {
     title: "Services",
     description:
-      "Virtual CFO & Advisory (planning, MIS, funding, valuation, governance) and CA & Compliance Services (tax, GST, audit, ROC, government subsidies and incentives).",
+      "Virtual CFO, profitability, manufacturing cost, internal audit, tax, compliance, funding, forex and digital finance: one partner for growing businesses.",
   },
   "/how-we-work": {
     title: "How we work",
     description:
-      "Monthly retainer, one-off project or a single consultation. Scope and fees are agreed upfront after a short call.",
+      "Understand, analyse, recommend, implement, monitor. Monthly retainer, one-off project or a single consultation, with scope and fees agreed upfront.",
   },
   "/contact": {
     title: "Contact",
-    description: "Request a consultation about Virtual CFO, CA or government subsidy services.",
+    description:
+      "Get in touch about Virtual CFO, business advisory, audit, tax and compliance services.",
   },
-} as const satisfies Record<string, { title: string | undefined; description: string }>;
+} as const satisfies Record<string, Seo>;
+
+const serviceAreaSeo: Record<string, Seo> = Object.fromEntries(
+  serviceAreas.map((area) => [
+    serviceAreaHref(area),
+    { title: area.title, description: area.seoDescription },
+  ]),
+);
+
+export const pageSeo: typeof staticPageSeo & Record<string, Seo> = {
+  ...staticPageSeo,
+  ...serviceAreaSeo,
+};

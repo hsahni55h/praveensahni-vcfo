@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarCheck, MessageCircle, Phone } from "lucide-react";
+import { Send, MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@content/site";
 
 const channelsHref = "/contact#channels";
@@ -54,7 +54,7 @@ export function MobileActionBar() {
             href={siteConfig.cta.href}
             className="bg-brand hover:bg-brand-dark flex min-h-12 items-center justify-center gap-2 rounded-full px-3 text-center text-[0.8125rem] leading-tight font-semibold text-white"
           >
-            <CalendarCheck aria-hidden="true" className="text-accent-bright h-4 w-4 shrink-0" />
+            <Send aria-hidden="true" className="text-accent-bright h-4 w-4 shrink-0" />
             {siteConfig.cta.label}
           </Link>
         </li>

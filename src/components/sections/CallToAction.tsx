@@ -16,9 +16,6 @@ export function CallToAction() {
           <p className="mt-5 max-w-xl text-lg text-white/75">{ctaCopy.text}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href={siteConfig.cta.href}>{siteConfig.cta.label}</ButtonLink>
-            <ButtonLink href="/how-we-work" variant="onDark">
-              How we work
-            </ButtonLink>
           </div>
         </div>
         <div className="mx-auto hidden w-full max-w-xs lg:col-span-4 lg:block">
