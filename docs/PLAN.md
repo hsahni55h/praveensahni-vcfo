@@ -20,7 +20,7 @@ set once in `content/site.ts`.
 | Route                               | Purpose                                                                                                                        |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `/`                                 | Hero, trust strip, partner intro, six service cards, gains, modern CFO band, sample dashboard, five-step approach, why us, CTA |
-| `/about`                            | Story, philosophy quote, who we work with, career timeline, qualifications, values                                             |
+| `/about`                            | Story, philosophy quote, who we work with, results, qualifications, values                                                     |
 | `/services`                         | Overview: six service-area cards with key points                                                                               |
 | `/services/[slug]`                  | One page per area (static): tagline, intro, service groups, client benefit, next link                                          |
 | `/how-we-work`                      | Five-step approach, engagement models, full FAQ (`#faq`). Replaces a pricing page                                              |

@@ -3,13 +3,6 @@
 /** Single source for the headline figure, so every page stays in sync. */
 export const yearsOfExperience = 29;
 
-/** Current role, shown in the hero and on the About page. */
-export const currentRole = {
-  title: "CFO",
-  company: "Khosla Profil Pvt. Ltd.",
-  since: "2024",
-} as const;
-
 /** Shown in the trust strip under the home page hero and on the About page. */
 export const credentials = [
   { value: String(yearsOfExperience), label: "years in finance" },
@@ -29,7 +22,7 @@ export const industries = [
 
 // DRAFT copy: to be reviewed with Praveen.
 export const aboutParagraphs = [
-  `Praveen Sahni qualified as a Chartered Accountant in 1998 and has ${yearsOfExperience} years in finance, 20 of them in SEBI-listed manufacturing companies. He is currently CFO of ${currentRole.company}, and earlier served as Acting CFO of N R Agarwal Industries Ltd for nearly two years.`,
+  `Praveen Sahni qualified as a Chartered Accountant in 1998 and has ${yearsOfExperience} years in finance, 20 of them in SEBI-listed manufacturing companies.`,
   "His work has covered capex fund raising, treasury and banking, working capital, tax, audit, Ind AS reporting and board reporting, across technical textiles, paper and packaging, sugar, automobile ancillary and FMCG.",
   "He has led finance teams throughout his career and has trained and mentored more than 100 finance professionals. Through his practice he brings that experience to growing businesses as a virtual CFO, and as a Chartered Accountant for tax, audit, compliance and government incentive work.",
 ] as const;
@@ -45,59 +38,6 @@ export const selectedResults = [
   { figure: "₹60 lakh", text: "annual interest savings through active treasury management" },
   { figure: "10 days", text: "taken out of the working capital cycle" },
   { figure: "TUFS", text: "subsidy and state incentive recoveries that improved project returns" },
-] as const;
-
-/** Career history from his CV. One short highlight per role. */
-export const careerTimeline = [
-  {
-    years: "2024 – present",
-    role: "Chief Financial Officer",
-    company: "Khosla Profil Pvt. Ltd.",
-    location: "Mumbai",
-    highlight: "₹60 lakh annual interest savings and TUFS and state incentive recoveries.",
-  },
-  {
-    years: "2020 – 2024",
-    role: "AVP, Finance & Accounts (Acting CFO for nearly two years)",
-    company: "N R Agarwal Industries Ltd (listed)",
-    location: "Mumbai",
-    highlight: "Raised ₹850 Cr for capex and cut quarterly close from 40–45 to 21 days.",
-  },
-  {
-    years: "2011 – 2020",
-    role: "General Manager, Finance & Accounts",
-    company: "BILT Graphic Paper Products Ltd",
-    location: "Chandrapur",
-    highlight: "Recovered ₹199 Cr in GST credits with zero penalties in a DGGI audit.",
-  },
-  {
-    years: "2008 – 2011",
-    role: "Deputy General Manager, Finance & Accounts",
-    company: "Ballarpur Industries Ltd",
-    location: "Yamunanagar",
-    highlight: "Cut costs by up to 12% and improved margins by 5%.",
-  },
-  {
-    years: "2004 – 2008",
-    role: "Senior Manager, Finance & Accounts",
-    company: "DCM Shriram Ltd (DSCL Sugar)",
-    location: "Ajbapur, Uttar Pradesh",
-    highlight: "Moved finance from Tally to SAP and handled Sugar Incentive Policy claims.",
-  },
-  {
-    years: "1999 – 2004",
-    role: "Deputy Manager, Accounts & MIS",
-    company: "Vadilal Industries Ltd",
-    location: "Bareilly, Uttar Pradesh",
-    highlight: "Set up the accounts team and systems, and multi-state indirect tax.",
-  },
-  {
-    years: "1996 – 1999",
-    role: "Accounts Officer",
-    company: "Engineers Combine (ancillary of Maruti Udyog Ltd)",
-    location: "Gurgaon",
-    highlight: "Product costing, profit analysis and sales tax assessments.",
-  },
 ] as const;
 
 export const qualifications = [

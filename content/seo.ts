@@ -16,7 +16,7 @@ const staticPageSeo = {
   },
   "/about": {
     title: "About",
-    description: `Praveen Sahni is a Chartered Accountant and serving CFO with ${yearsOfExperience} years in finance, 20 of them in listed manufacturing companies.`,
+    description: `Praveen Sahni is a Chartered Accountant with ${yearsOfExperience} years in finance, 20 of them in listed manufacturing companies.`,
   },
   "/services": {
     title: "Services",

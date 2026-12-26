@@ -46,7 +46,7 @@ All text and data shown on the site lives in `content/`. Components only render 
 | Service areas: titles, taglines, groups, client benefit   | `content/services.ts`   |
 | Sample management dashboard tiles and label               | `content/dashboard.ts`  |
 | What management gains, five-step approach, why us         | `content/approach.ts`   |
-| Experience, career timeline, results, qualifications      | `content/profile.ts`    |
+| Experience, results, qualifications                       | `content/profile.ts`    |
 | Headings and intros on each page, contact form options    | `content/pages.ts`      |
 | Engagement models and fees note (How we work)             | `content/engagement.ts` |
 | Questions and answers (How we work FAQ)                   | `content/faq.ts`        |

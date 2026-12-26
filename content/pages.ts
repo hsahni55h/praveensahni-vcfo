@@ -77,7 +77,6 @@ export const aboutCopy = {
     title: "Who we work with",
     text: "Manufacturing SMEs and mid-sized companies, promoters and family-run businesses, mainly in technical textiles, paper and packaging, sugar, automobile ancillary and FMCG/food.",
   },
-  timeline: { eyebrow: "Career", title: "Career timeline" },
   results: { eyebrow: "Track record", title: "Selected results" },
   qualifications: { eyebrow: "Credentials", title: "Education and qualifications" },
   industries: { eyebrow: "Industries", title: "Industries he knows from the inside" },

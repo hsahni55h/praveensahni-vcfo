@@ -7,7 +7,6 @@ import { CallToAction } from "@/components/sections/CallToAction";
 import { Container } from "@/components/layout/Container";
 import { Credentials } from "@/components/sections/Credentials";
 import { Industries } from "@/components/sections/Industries";
-import { Timeline } from "@/components/sections/Timeline";
 import { PhotoPlaceholder, PlaceholderBadge } from "@/components/ui/Placeholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -43,8 +42,8 @@ export default function AboutPage() {
       <Credentials />
 
       <section className="py-20 sm:py-24">
-        <Container className="grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+        <Container>
+          <div className="max-w-3xl">
             <SectionHeading title={aboutCopy.storyTitle} />
             <div className="text-ink/90 mt-6 space-y-5 text-lg leading-relaxed">
               {aboutParagraphs.map((paragraph) => (
@@ -52,12 +51,6 @@ export default function AboutPage() {
               ))}
             </div>
             <PlaceholderBadge className="mt-6">Draft copy</PlaceholderBadge>
-          </div>
-          <div className="lg:col-span-6">
-            <SectionHeading eyebrow={aboutCopy.timeline.eyebrow} title={aboutCopy.timeline.title} />
-            <div className="mt-8">
-              <Timeline />
-            </div>
           </div>
         </Container>
       </section>
