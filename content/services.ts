@@ -1,323 +1,360 @@
 /**
- * The practice has two tracks: Virtual CFO & Advisory (leads) and CA & Compliance Services.
- * Each track is grouped into categories, and each category holds a few services.
- * DRAFT: grouping and copy are written from Praveen's background and still to be confirmed with him.
+ * The six service areas. Each one becomes a card on the home and Services pages, a link in
+ * the Services menu and footer, an option in the contact form and its own page at
+ * /services/<slug>. Adding or editing an area is a change to this file only.
+ * Copy: website copy v2, reviewed by Praveen.
  */
 
 /** Icon names map to icons in src/components/ui/Icon.tsx. */
-export type IconName =
-  | "advisory"
-  | "audit"
-  | "banking"
-  | "bookkeeping"
-  | "cash"
-  | "company"
-  | "controls"
-  | "costing"
-  | "epcg"
-  | "erp"
-  | "export"
-  | "funding"
-  | "gst"
-  | "incomeTax"
-  | "individual"
-  | "ipo"
-  | "planning"
-  | "reporting"
-  | "secretarial"
-  | "specialised"
-  | "stateClaims"
-  | "subsidy"
-  | "valuation"
-  | "wealth";
+export type IconName = "cfo" | "growth" | "manufacturing" | "controls" | "compliance" | "digital";
 
-export type Service = {
-  /** Anchor on the Services page, so each service can be linked directly. */
-  slug: string;
-  title: string;
-  summary: string;
-  points: readonly string[];
-  icon: IconName;
-};
-
-export type ServiceCategory = {
-  /** Anchor on the Services page. */
+export type ServiceGroup = {
+  /** Anchor on the service area page. */
   id: string;
   title: string;
-  summary: string;
-  services: readonly Service[];
+  points: readonly string[];
 };
 
-export type ServiceTrack = {
-  id: "virtual-cfo" | "ca-services";
-  eyebrow: string;
+/** A short cycle shown as connected steps (used on the Digital Finance page). */
+export type ServiceCycle = {
   title: string;
+  steps: readonly string[];
+};
+
+export type ServiceArea = {
+  /** URL segment: /services/<slug>. Changing it changes the page address. */
+  slug: string;
+  title: string;
+  icon: IconName;
+  tagline: string;
+  /** One line for the cards on the home page and in the Services menu. */
   summary: string;
-  categories: readonly ServiceCategory[];
+  intro: string;
+  /** Three or four points for the card on the Services overview page. */
+  keyPoints: readonly string[];
+  groups: readonly ServiceGroup[];
+  clientBenefit: string;
+  /** Search and social-sharing summary for the area page (170 characters or fewer). */
+  seoDescription: string;
+  cycle?: ServiceCycle;
+  /** Short note shown under the service groups. */
+  note?: string;
 };
 
-// DRAFT copy.
-export const virtualCfo: ServiceTrack = {
-  id: "virtual-cfo",
-  eyebrow: "Track one",
-  title: "Virtual CFO & Advisory",
-  summary: "Senior finance leadership for growing businesses, without the cost of a full-time CFO.",
-  categories: [
-    {
-      id: "cfo-services",
-      title: "CFO services",
-      summary: "Know where the business is heading, and keep cash moving.",
-      services: [
-        {
-          slug: "financial-planning",
-          title: "Financial planning & budgeting",
-          summary: "A realistic plan for the year ahead, and a way to track it.",
-          points: ["Annual budgets and forecasts", "Variance reviews", "Board-ready plans"],
-          icon: "planning",
-        },
-        {
-          slug: "mis-reporting",
-          title: "MIS & reporting",
-          summary: "Monthly numbers that are on time and easy to act on.",
-          points: ["Monthly MIS packs", "KPI dashboards", "Faster month and quarter close"],
-          icon: "reporting",
-        },
-        {
-          slug: "cash-flow",
-          title: "Cash flow & working capital",
-          summary: "Know where cash is going and free up what is stuck.",
-          points: ["Cash flow forecasts", "Receivables and inventory review", "Shorter cash cycle"],
-          icon: "cash",
-        },
-        {
-          slug: "costing",
-          title: "Costing & margins",
-          summary: "Understand what each product and customer really earns.",
-          points: ["Product and plant costing", "Margin analysis", "Fixed-cost reduction"],
-          icon: "costing",
-        },
-      ],
+export const serviceAreas: readonly ServiceArea[] = [
+  {
+    slug: "strategic-virtual-cfo",
+    title: "Strategic Virtual CFO",
+    icon: "cfo",
+    tagline: "Financial discipline and better decisions.",
+    summary:
+      "Financial leadership, planning, MIS and a well-run finance team, without a full-time CFO.",
+    intro: "Senior CFO-level leadership for your business, part-time and continuous.",
+    keyPoints: [
+      "Planning, budgets and forecasts",
+      "Cash flow and working capital",
+      "Financial MIS and management dashboards",
+      "Finance team monitoring and development",
+    ],
+    groups: [
+      {
+        id: "financial-management",
+        title: "Financial management",
+        points: [
+          "Financial planning, annual budgeting and periodic forecasting",
+          "Cash-flow planning and monitoring",
+          "Working capital management and optimisation",
+          "Financial MIS and management dashboards",
+          "Monthly performance reviews with management",
+          "Financial risk assessment; strategic advice to promoters and directors",
+        ],
+      },
+      {
+        id: "finance-team",
+        title: "Finance team monitoring and development",
+        points: [
+          "Review of routine work, entries and reconciliations (bank, receivables, payables)",
+          "Allocation and monitoring of responsibilities and deliverables",
+          "Standard operating procedures for the finance function",
+          "Training on accounting, taxation and compliance processes",
+          "Periodic review of team performance and pending work",
+        ],
+      },
+    ],
+    clientBenefit:
+      "Better financial visibility, improved cash flow, controlled borrowing and a finance team that delivers on time.",
+    seoDescription:
+      "Part-time, continuous CFO-level leadership: planning, budgets, cash flow, working capital, MIS and a finance team that delivers on time.",
+  },
+  {
+    slug: "business-growth-profitability",
+    title: "Business Growth & Profitability",
+    icon: "growth",
+    tagline: "Improved profitability.",
+    summary:
+      "Product, customer and margin analysis that turns into a clear profit-improvement plan.",
+    intro: "Practical recommendations, not just financial statements.",
+    keyPoints: [
+      "Product, customer and segment profitability",
+      "Contribution and product-mix analysis",
+      "Cost optimisation with owners and timelines",
+      "Capital investment and ROI evaluation",
+    ],
+    groups: [
+      {
+        id: "profitability-advisory",
+        title: "Profitability advisory",
+        points: [
+          "Analysis of revenue, margins and operating expenses",
+          "Product-wise, customer-wise and segment-wise profitability",
+          "Contribution and contribution-variance analysis",
+          "Product-mix and sales-mix optimisation",
+          "Identification of loss-making products and activities",
+          "Cost optimisation, with action plans that set owners and timelines",
+        ],
+      },
+      {
+        id: "growth-investment",
+        title: "Growth and investment decisions",
+        points: [
+          "Identification of growth opportunities and strategic business planning",
+          "Evaluation of capital investments: project cost, feasibility, payback and ROI",
+          "Cash-flow and funding impact of investments",
+          "Post-investment review: actual versus projected returns",
+          "Regular management review meetings",
+        ],
+      },
+    ],
+    clientBenefit: "Higher margins and clear, measurable action plans.",
+    seoDescription:
+      "Product, customer and margin analysis, cost optimisation and investment evaluation that turn into a clear, measurable profit-improvement plan.",
+  },
+  {
+    slug: "manufacturing-cost-optimisation",
+    title: "Manufacturing Excellence & Cost Optimisation",
+    icon: "manufacturing",
+    tagline: "Turning operational performance into financial results.",
+    summary:
+      "Better yield, less wastage and lower conversion cost, linking plant performance to financial results.",
+    intro:
+      "Built on 20+ years in manufacturing companies: textiles, paper, sugar, auto ancillary and FMCG.",
+    keyPoints: [
+      "Plant efficiency and capacity utilisation",
+      "Material consumption, yield and variance analysis",
+      "Standard versus actual cost",
+      "Lower conversion cost and overheads",
+    ],
+    groups: [
+      {
+        id: "plant-performance",
+        title: "Plant performance",
+        points: [
+          "Plant efficiency and production performance reviews",
+          "Capacity and capacity-utilisation analysis",
+          "Bottleneck and operational-inefficiency identification",
+          "Productivity monitoring",
+        ],
+      },
+      {
+        id: "material-yield-cost",
+        title: "Material, yield and cost",
+        points: [
+          "Raw material consumption, yield and variance analysis",
+          "Identification of production losses, wastage and process losses",
+          "Standard cost versus actual cost analysis",
+          "Review of material procurement and consumption",
+          "Reduction of conversion costs and manufacturing overheads",
+        ],
+      },
+    ],
+    clientBenefit:
+      "Better yield, less wastage, lower manufacturing cost and improved contribution margins.",
+    seoDescription:
+      "Plant performance, material yield and variance analysis, and lower conversion cost, linking manufacturing performance to financial results.",
+  },
+  {
+    slug: "internal-audit-controls",
+    title: "Internal Audit & Controls",
+    icon: "controls",
+    tagline: "Transparency and accountability.",
+    summary: "Stronger processes, accountability and protection against financial leakage.",
+    intro: "Controls that protect the business without slowing it down.",
+    keyPoints: [
+      "Internal control systems and procedures",
+      "Purchase, sales, inventory and payment controls",
+      "Internal and process audits",
+      "Fraud-risk and leakage identification",
+    ],
+    groups: [
+      {
+        id: "internal-control-systems",
+        title: "Internal control systems",
+        points: [
+          "Development and review of internal control systems and procedures",
+          "Purchase, sales, inventory and payment process controls",
+          "Inventory and stock control systems",
+          "Delegation of authority and approval mechanisms",
+        ],
+      },
+      {
+        id: "internal-audit",
+        title: "Internal audit",
+        points: [
+          "Internal and process audits; verification of transactions and documents",
+          "Fraud-risk and financial-leakage identification",
+          "Corrective-action monitoring",
+          "Periodic internal control reports to management",
+        ],
+      },
+    ],
+    clientBenefit:
+      "Fewer errors, better accountability and lower risk of financial irregularities.",
+    seoDescription:
+      "Internal control systems, process controls and internal audits that improve accountability and protect the business against financial leakage.",
+  },
+  {
+    slug: "tax-compliance-funding-forex",
+    title: "Tax, Compliance, Funding & Forex",
+    icon: "compliance",
+    tagline: "Financial and regulatory support.",
+    summary:
+      "Compliance you can rely on, funding when you need it, and control over forex and trade costs.",
+    intro: "Compliance, funding and international trade, handled with one set of numbers.",
+    keyPoints: [
+      "GST, TDS, income tax and ROC compliance",
+      "Bank finance, CMA data and debt syndication",
+      "Forex exposure, import and export",
+      "Government subsidies and incentives",
+    ],
+    groups: [
+      {
+        id: "accounts-tax-compliance",
+        title: "Accounts, taxation and compliance",
+        points: [
+          "Accounting system review; finalisation of accounts",
+          "GST compliance, returns and advisory",
+          "TDS compliance and returns",
+          "Income-tax planning and compliance, including individual returns",
+          "Companies Act, ROC and secretarial compliance; business registration",
+          "Statutory and tax audit coordination",
+          "Labour law compliance coordination",
+          "Compliance calendar and management alerts",
+        ],
+      },
+      {
+        id: "funding",
+        title: "Funding and debt syndication",
+        points: [
+          "Assessment of funding needs; financial projections and CMA data",
+          "Bank finance, working capital and term-loan proposals",
+          "Debt syndication and lender coordination",
+          "Financial restructuring; review of interest cost and borrowing structure",
+          "Monitoring of banking facilities and utilisation",
+        ],
+      },
+      {
+        id: "forex",
+        title: "Forex, import and export",
+        points: [
+          "Forex exposure assessment and risk management",
+          "Foreign currency receivable and payable monitoring; impact of exchange fluctuations",
+          "Import landed cost and export profitability analysis",
+          "Trade finance and banking advisory",
+          "Foreign trade regulations and documentation",
+        ],
+      },
+      {
+        id: "subsidies",
+        title: "Government subsidies and incentives",
+        points: [
+          "Central and state capital and interest subsidies (e.g. TUFS, state industrial policies)",
+          "Export incentives such as duty drawback",
+          "Road tax and other state incentive claims",
+          "EPCG licence compliance and export-obligation tracking",
+        ],
+      },
+    ],
+    clientBenefit:
+      "Timely compliance, the right funding at the right cost, controlled forex exposure and every eligible incentive claimed.",
+    seoDescription:
+      "GST, TDS, income tax and ROC compliance, bank funding and debt syndication, forex and trade, and government subsidies and incentives.",
+  },
+  {
+    slug: "digital-finance-ai-mis",
+    title: "Digital Finance, Automation & AI-enabled MIS",
+    icon: "digital",
+    tagline: "Right information. Right time. Right decisions.",
+    summary: "The right information, at the right time, for the right decisions.",
+    intro:
+      "We help you use your existing ERP, accounting software and business data to produce meaningful management information through automation, digital reporting and AI-assisted analysis.",
+    keyPoints: [
+      "Automated financial and operational MIS",
+      "AI-assisted analysis and exception alerts",
+      "Better use of existing ERP systems",
+      "Data validation and reconciliation checks",
+    ],
+    groups: [
+      {
+        id: "automated-reporting",
+        title: "Automated reporting",
+        points: [
+          "Automation of routine financial and operational MIS",
+          "Standard reporting formats, dashboards and schedules",
+          "Less manual compilation and repetitive work",
+        ],
+      },
+      {
+        id: "ai-analytics",
+        title: "AI-enabled analytics",
+        points: [
+          "AI-assisted analysis of financial and operational data",
+          "Detection of unusual trends, variances and risk areas",
+          "Management summaries and analytical reports",
+        ],
+      },
+      {
+        id: "erp-utilisation",
+        title: "ERP and system utilisation",
+        points: [
+          "Getting the most out of existing ERP and accounting systems",
+          "Better data capture, report formats and information flow across finance, purchase, sales, inventory and production",
+        ],
+      },
+      {
+        id: "exception-reporting",
+        title: "Performance monitoring and exception reporting",
+        points: [
+          "Sales and collections, ageing, inventory movement, material variance, contribution, budget vs actual, cash flow",
+          "Exception reports and early-warning indicators",
+          "Tracking of pending corrective actions",
+        ],
+      },
+      {
+        id: "accuracy-control",
+        title: "Accuracy and control",
+        points: [
+          "Data validation and reconciliation checks",
+          "Fewer manual errors and less duplication",
+        ],
+      },
+    ],
+    cycle: {
+      title: "From business data to business growth",
+      steps: ["Capture", "Automate", "Analyse", "Alert", "Act"],
     },
-    {
-      id: "funding-treasury",
-      title: "Funding & treasury",
-      summary: "Raise money on good terms and manage it well.",
-      services: [
-        {
-          slug: "loan-funding",
-          title: "Loan & funding assistance",
-          summary: "Project finance and loans, from the first report to sanction.",
-          points: [
-            "Project reports and CMA data",
-            "Term loans and working capital limits",
-            "Debt syndication and rating agencies",
-          ],
-          icon: "funding",
-        },
-        {
-          slug: "treasury-banking",
-          title: "Treasury & banking",
-          summary: "Banking relationships and borrowing costs, actively managed.",
-          points: ["Bank relationships and limits", "Interest cost reduction", "Forex hedging"],
-          icon: "banking",
-        },
-      ],
-    },
-    {
-      id: "strategic-advisory",
-      title: "Strategic advisory",
-      summary: "Senior advice for big decisions and transactions.",
-      services: [
-        {
-          slug: "financial-advisory",
-          title: "Financial advisory",
-          summary: "A senior view on the decisions that shape your business.",
-          points: [
-            "Business and expansion plans",
-            "Capex and investment decisions",
-            "Profit improvement",
-          ],
-          icon: "advisory",
-        },
-        {
-          slug: "valuation-due-diligence",
-          title: "Business valuation & due diligence",
-          summary: "Know what a business is worth before you buy, sell or raise.",
-          points: ["Valuation support", "Financial due diligence", "M&A support"],
-          icon: "valuation",
-        },
-        {
-          slug: "ipo-readiness",
-          title: "IPO readiness",
-          summary: "Get your finance function ready for public markets.",
-          points: [
-            "IPO and PE readiness reviews",
-            "Ind AS and reporting readiness",
-            "Investor presentations",
-          ],
-          icon: "ipo",
-        },
-        {
-          slug: "investment-advisory",
-          title: "Investment & wealth advisory",
-          summary: "Sensible guidance on investing surplus funds.",
-          points: ["Treasury investment policy", "Surplus fund planning"],
-          icon: "wealth",
-        },
-      ],
-    },
-    {
-      id: "governance-systems",
-      title: "Governance & systems",
-      summary: "Controls and systems that stand up to auditors and boards.",
-      services: [
-        {
-          slug: "controls-governance",
-          title: "Internal controls & board reporting",
-          summary: "Controls and reporting that stand up to scrutiny.",
-          points: [
-            "ICFR design and testing",
-            "Board and audit committee reporting",
-            "Ind AS reporting",
-          ],
-          icon: "controls",
-        },
-        {
-          slug: "erp-process",
-          title: "ERP & finance process improvement",
-          summary: "Cleaner processes and systems so the numbers come faster.",
-          points: ["SAP and INFOR experience", "MIS automation", "Process clean-up"],
-          icon: "erp",
-        },
-      ],
-    },
-  ],
+    note: "AI is used as a tool to support analysis, always with data validation, confidentiality safeguards and human review.",
+    clientBenefit: "Faster, more accurate information and timely corrective action.",
+    seoDescription:
+      "Automated MIS, AI-assisted analysis and exception alerts from your existing ERP and accounting data, with validation and human review.",
+  },
+];
+
+export const serviceAreaHref = (area: Pick<ServiceArea, "slug">) => `/services/${area.slug}`;
+
+export const findServiceArea = (slug: string) => serviceAreas.find((area) => area.slug === slug);
+
+/** The area after this one, wrapping round to the first, for the "next service" link. */
+export const nextServiceArea = (area: ServiceArea): ServiceArea => {
+  const index = serviceAreas.indexOf(area);
+  return serviceAreas[(index + 1) % serviceAreas.length];
 };
-
-// DRAFT copy.
-export const caServices: ServiceTrack = {
-  id: "ca-services",
-  eyebrow: "Track two",
-  title: "CA & Compliance Services",
-  summary: "Tax, audit, compliance and government incentive work, done carefully and on time.",
-  categories: [
-    {
-      id: "core-services",
-      title: "Core services",
-      summary: "Tax, GST, accounting and audit done carefully and on time.",
-      services: [
-        {
-          slug: "taxation",
-          title: "Taxation",
-          summary: "Income tax planning, returns and assessments.",
-          points: ["Business income tax and TDS", "Transfer pricing", "Assessments and notices"],
-          icon: "incomeTax",
-        },
-        {
-          slug: "gst",
-          title: "GST",
-          summary: "Registration, returns and advice that keep you compliant.",
-          points: ["Registration and returns", "Input credits and advisory", "GST audits"],
-          icon: "gst",
-        },
-        {
-          slug: "bookkeeping",
-          title: "Accounting & bookkeeping",
-          summary: "Accurate books, so everything else is easier.",
-          points: ["Monthly bookkeeping", "Reconciliations", "Year-end accounts"],
-          icon: "bookkeeping",
-        },
-        {
-          slug: "audit-assurance",
-          title: "Audit & assurance",
-          summary: "Independent checks that give you and your lenders confidence.",
-          points: ["Statutory audit", "Tax audit", "Internal audit"],
-          icon: "audit",
-        },
-      ],
-    },
-    {
-      id: "compliance",
-      title: "Compliance",
-      summary: "Registrations, filings and records kept in order.",
-      services: [
-        {
-          slug: "business-registration",
-          title: "Business registration & compliance",
-          summary: "Set up the right entity and keep its filings up to date.",
-          points: ["Company and LLP incorporation", "ROC annual filings", "Regulatory compliance"],
-          icon: "company",
-        },
-        {
-          slug: "secretarial",
-          title: "Corporate & secretarial support",
-          summary: "Board processes and records kept in order.",
-          points: ["Board and AGM support", "Statutory registers", "SEBI LODR support"],
-          icon: "secretarial",
-        },
-        {
-          slug: "specialised",
-          title: "Specialised services",
-          summary: "Certificates and help with specific needs.",
-          points: [
-            "CA certificates for banks and authorities",
-            "Net worth and turnover certificates",
-            "One-off advisory",
-          ],
-          icon: "specialised",
-        },
-        {
-          slug: "individuals",
-          title: "Services for individuals",
-          summary: "Personal tax made simple.",
-          points: ["Income tax returns (ITR)", "Personal tax planning", "Notices and refunds"],
-          icon: "individual",
-        },
-      ],
-    },
-    {
-      id: "subsidies",
-      title: "Government subsidies & incentives",
-      summary: "Claim the central and state benefits your business is entitled to, and keep them.",
-      services: [
-        {
-          slug: "capital-subsidies",
-          title: "Capital & interest subsidies",
-          summary: "Central and state schemes that lower the cost of investment.",
-          points: ["TUFS claims", "State industrial policy incentives", "Interest subsidy claims"],
-          icon: "subsidy",
-        },
-        {
-          slug: "export-incentives",
-          title: "Export incentives",
-          summary: "Recover the benefits available on exports.",
-          points: ["Duty drawback", "Export benefit claims"],
-          icon: "export",
-        },
-        {
-          slug: "state-claims",
-          title: "Road tax & state incentive claims",
-          summary: "Follow-through on state claims until they are paid.",
-          points: ["Road tax and other state claims", "Documentation and follow-up"],
-          icon: "stateClaims",
-        },
-        {
-          slug: "epcg",
-          title: "EPCG licence compliance",
-          summary: "Stay on track with export obligations.",
-          points: ["EPCG licence compliance", "Export obligation tracking"],
-          icon: "epcg",
-        },
-      ],
-    },
-  ],
-};
-
-export const serviceTracks = [virtualCfo, caServices] as const;
-
-/** Every service in a track, across its categories. */
-export const trackServices = (track: ServiceTrack): readonly Service[] =>
-  track.categories.flatMap((category) => category.services);
-
-/** Every service across both tracks. */
-export const services: readonly Service[] = serviceTracks.flatMap(trackServices);

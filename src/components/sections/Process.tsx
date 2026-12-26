@@ -1,5 +1,13 @@
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { cn } from "@/lib/cn";
+
+// Full class names, so Tailwind can see them.
+const columns: Record<number, string> = {
+  3: "lg:grid-cols-3",
+  4: "lg:grid-cols-4",
+  5: "md:grid-cols-3 lg:grid-cols-5",
+};
 
 type Props = {
   eyebrow: string;
@@ -15,7 +23,10 @@ export function Process({ eyebrow, title, steps, className }: Props) {
       <Container>
         <SectionHeading eyebrow={eyebrow} title={title} />
         <ol
-          className={`mt-10 grid gap-8 md:grid-cols-2 ${steps.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}
+          className={cn(
+            "mt-10 grid gap-8 md:grid-cols-2",
+            columns[steps.length] ?? "lg:grid-cols-4",
+          )}
         >
           {steps.map((step, index) => (
             <li key={step.title} className="border-line border-t pt-6">

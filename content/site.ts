@@ -3,27 +3,19 @@
  * DRAFT content: to be replaced with real details from Praveen.
  */
 import { yearsOfExperience } from "./profile";
-import { serviceTracks } from "./services";
+import { serviceAreaHref, serviceAreas, type IconName } from "./services";
 
 export type NavLink = { label: string; href: string };
-/** A heading in the Services menu (a category) with its own links (the services). */
-export type NavGroup = NavLink & { links: readonly NavLink[] };
-/** A Services menu column (a track) and its categories. */
-export type NavColumn = NavLink & { groups: readonly NavGroup[] };
-export type NavItem = NavLink & { children?: readonly NavColumn[] };
+/** A Services menu entry: one service area, with its one-line summary. */
+export type NavChild = NavLink & { description: string; icon: IconName };
+export type NavItem = NavLink & { children?: readonly NavChild[] };
 
-/** The Services menu is built from content/services.ts, so it always lists every service. */
-const servicesMenu: readonly NavColumn[] = serviceTracks.map((track) => ({
-  label: track.title,
-  href: `/services#${track.id}`,
-  groups: track.categories.map((category) => ({
-    label: category.title,
-    href: `/services#${category.id}`,
-    links: category.services.map((service) => ({
-      label: service.title,
-      href: `/services#${service.slug}`,
-    })),
-  })),
+/** The Services menu is built from content/services.ts, so it always lists every area. */
+const servicesMenu: readonly NavChild[] = serviceAreas.map((area) => ({
+  label: area.title,
+  href: serviceAreaHref(area),
+  description: area.tagline,
+  icon: area.icon,
 }));
 
 // The firm name lives here only. Change it once and every page follows.
@@ -34,7 +26,7 @@ export const siteConfig = {
   name,
   tagline,
   title: `${name} | ${tagline}`,
-  description: `Virtual CFO, Chartered Accountant and government subsidy services from a CA with ${yearsOfExperience} years of experience in manufacturing and listed companies.`,
+  description: `Strategic Virtual CFO and business advisory for manufacturing and growing businesses, from a Chartered Accountant with ${yearsOfExperience} years in finance.`,
   // Filled in once confirmed. Never invent these. Anything left undefined shows as "coming soon".
   contact: {
     email: undefined as string | undefined,
@@ -44,7 +36,7 @@ export const siteConfig = {
     location: undefined as string | undefined, // e.g. "City, State, India"
     hours: undefined as string | undefined, // e.g. "Monday to Saturday, 10:00 to 18:00 IST"
   },
-  cta: { label: "Book a consultation", href: "/contact#consultation" },
+  cta: { label: "Get in touch", href: "/contact#enquiry" },
   nav: [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
@@ -57,10 +49,7 @@ export const siteConfig = {
     { label: "Contact", href: "/contact" },
   ] satisfies readonly NavItem[],
   footer: {
-    services: [
-      ...serviceTracks.map((track) => ({ label: track.title, href: `/services#${track.id}` })),
-      { label: "Government subsidies & incentives", href: "/services#subsidies" },
-    ],
+    services: serviceAreas.map((area) => ({ label: area.title, href: serviceAreaHref(area) })),
     firm: [
       { label: "About", href: "/about" },
       { label: "How we work", href: "/how-we-work" },
@@ -84,6 +73,7 @@ export const siteConfig = {
     "/",
     "/about",
     "/services",
+    ...serviceAreas.map(serviceAreaHref),
     "/how-we-work",
     "/contact",
     "/privacy",

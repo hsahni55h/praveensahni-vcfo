@@ -99,13 +99,13 @@ export function Footer() {
             ))}
           </ul>
         </div>
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-3">
           <FooterColumn title="Services" links={siteConfig.footer.services} />
         </div>
         <div className="lg:col-span-2">
           <FooterColumn title="The firm" links={siteConfig.footer.firm} />
         </div>
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-3">
           <FooterColumn title="Useful links" links={siteConfig.footer.usefulLinks} external />
         </div>
       </Container>

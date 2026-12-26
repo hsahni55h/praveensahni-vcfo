@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
-import { pageSeo } from "@content/seo";
-import { featuredFaqs } from "@content/faq";
+import { approachSteps } from "@content/approach";
 import { homeCopy } from "@content/pages";
-import { processSteps } from "@content/profile";
+import { pageSeo } from "@content/seo";
+import { Container } from "@/components/layout/Container";
 import { CallToAction } from "@/components/sections/CallToAction";
 import { Credentials } from "@/components/sections/Credentials";
-import { FaqSection } from "@/components/sections/FaqSection";
+import { Gains } from "@/components/sections/Gains";
 import { Hero } from "@/components/sections/Hero";
-import { Industries } from "@/components/sections/Industries";
+import { ModernCfo } from "@/components/sections/ModernCfo";
+import { PartnerIntro } from "@/components/sections/PartnerIntro";
 import { Process } from "@/components/sections/Process";
-import { TrackCards } from "@/components/sections/TrackCards";
+import { SampleDashboard } from "@/components/sections/SampleDashboard";
+import { ServiceAreaCards } from "@/components/sections/ServiceAreaCards";
 import { WhyUs } from "@/components/sections/WhyUs";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -19,29 +23,35 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function HomePage() {
+  const { services, approach } = homeCopy;
   return (
     <>
       <Hero />
       <Credentials />
-      <TrackCards />
-      <WhyUs />
-      <Industries
-        eyebrow={homeCopy.industries.eyebrow}
-        title={homeCopy.industries.title}
-        description={homeCopy.industries.description}
-      />
+      <PartnerIntro />
+      <section className="bg-surface py-20 sm:py-24">
+        <Container>
+          <SectionHeading eyebrow={services.eyebrow} title={services.title} />
+          <div className="mt-10">
+            <ServiceAreaCards linkLabel={services.linkLabel} />
+          </div>
+          <div className="mt-10">
+            <ButtonLink href="/services" variant="secondary">
+              {services.allLabel}
+            </ButtonLink>
+          </div>
+        </Container>
+      </section>
+      <Gains />
+      <ModernCfo />
+      <SampleDashboard />
       <Process
-        eyebrow={homeCopy.process.eyebrow}
-        title={homeCopy.process.title}
-        steps={processSteps}
-      />
-      <FaqSection
-        eyebrow={homeCopy.faq.eyebrow}
-        title={homeCopy.faq.title}
-        items={featuredFaqs}
-        more={{ label: homeCopy.faq.moreLabel, href: "/how-we-work#faq" }}
+        eyebrow={approach.eyebrow}
+        title={approach.title}
+        steps={approachSteps}
         className="bg-surface py-20 sm:py-24"
       />
+      <WhyUs />
       <CallToAction />
     </>
   );

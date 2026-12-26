@@ -13,12 +13,12 @@ export function ContactForm() {
   const { form } = contactCopy;
   return (
     <form
-      id="consultation"
-      aria-labelledby="consultation-title"
+      id="enquiry"
+      aria-labelledby="enquiry-title"
       aria-describedby="form-status"
       className="border-line rounded-2xl border bg-white p-6 shadow-sm sm:p-10"
     >
-      <h2 id="consultation-title" className="text-2xl font-semibold sm:text-3xl">
+      <h2 id="enquiry-title" className="text-2xl font-semibold sm:text-3xl">
         {form.title}
       </h2>
       <p

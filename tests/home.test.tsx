@@ -1,38 +1,37 @@
 import { render, screen } from "@testing-library/react";
+import { dashboardLabel } from "@content/dashboard";
+import { serviceAreaHref, serviceAreas } from "@content/services";
 import { siteConfig } from "@content/site";
 import { describe, expect, it } from "vitest";
 import HomePage from "@/app/(marketing)/page";
 
 describe("Home page", () => {
-  it("has one main heading and a link to book a consultation", () => {
+  it("has one main heading and a Get in touch link", () => {
     render(<HomePage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(siteConfig.cta.label).toBe("Get in touch");
     const links = screen.getAllByRole("link", { name: siteConfig.cta.label });
     expect(links.length).toBeGreaterThan(0);
     expect(links[0]).toHaveAttribute("href", siteConfig.cta.href);
   });
 
-  it("presents both service tracks with links to their sections", () => {
+  it("shows a card for each of the six service areas, linking to its page", () => {
     render(<HomePage />);
-    expect(
-      screen.getByRole("heading", { level: 3, name: "Virtual CFO & Advisory" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { level: 3, name: "CA & Compliance Services" }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /explore virtual cfo/i })).toHaveAttribute(
-      "href",
-      "/services#virtual-cfo",
-    );
-    expect(screen.getByRole("link", { name: /explore ca & compliance/i })).toHaveAttribute(
-      "href",
-      "/services#ca-services",
-    );
+    for (const area of serviceAreas) {
+      expect(screen.getByRole("link", { name: area.title })).toHaveAttribute(
+        "href",
+        serviceAreaHref(area),
+      );
+    }
+  });
+
+  it("labels the sample dashboard as illustrative", () => {
+    render(<HomePage />);
+    expect(screen.getByText(dashboardLabel)).toBeInTheDocument();
   });
 
   it("does not link WhatsApp to an invented number", () => {
-    render(<HomePage />);
-    const whatsapp = screen.getByRole("link", { name: /whatsapp/i });
-    expect(whatsapp.getAttribute("href")).not.toMatch(/wa\.me/);
+    const { container } = render(<HomePage />);
+    expect(container.querySelector('a[href*="wa.me"]')).toBeNull();
   });
 });

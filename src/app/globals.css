@@ -23,6 +23,11 @@
   --color-accent-bright-hover: #e6c677;
   --color-accent-soft: #efe3c4;
   --color-whatsapp: #0f7a6d;
+  /* Dashboard status colours: text AA on white, soft fills for chips. */
+  --color-good: #1d6b45;
+  --color-good-soft: #e2f0e7;
+  --color-watch: #9a4a12;
+  --color-watch-soft: #f9e8da;
 }
 
 html {

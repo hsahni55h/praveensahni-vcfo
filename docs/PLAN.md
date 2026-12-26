@@ -13,18 +13,19 @@ It should explain the services, build trust, and make it easy for a prospect to 
 
 ### Positioning and pages
 
-One practice, two tracks: **Virtual CFO & Advisory** (leads visually) and **CA & Compliance Services**, each grouped into categories (government subsidies & incentives is a CA category). Every track, category and service has its own anchor and appears in the header Services menu. Grouping is a draft pending confirmation. One clean typeface (Inter) throughout; navy and gold on warm ivory.
+Copy v2 (reviewed with Praveen): six service areas, each with its own page at `/services/<slug>`: Strategic Virtual CFO; Business Growth & Profitability; Manufacturing Excellence & Cost Optimisation; Internal Audit & Controls; Tax, Compliance, Funding & Forex (includes CA services and government subsidies & incentives); Digital Finance, Automation & AI-enabled MIS. Areas are typed data in `content/services.ts`, so adding one is a content-only change. Primary call to action is "Get in touch". One clean typeface (Inter) throughout; navy and gold on warm ivory.
 Working brand name: **Praveen Sahni & Co.**, tagline "Chartered Accountants · Virtual CFO",
 set once in `content/site.ts`.
 
-| Route                               | Purpose                                                                               |
-| ----------------------------------- | ------------------------------------------------------------------------------------- |
-| `/`                                 | Hero, trust strip, two track cards, why us, industries, process, FAQ, CTA             |
-| `/about`                            | Story, career timeline, qualifications, industries, values                            |
-| `/services`                         | `#virtual-cfo` and `#ca-services` tracks, category subheadings, compact service cards |
-| `/how-we-work`                      | Engagement models, next steps, full FAQ (`#faq`). Replaces a pricing page             |
-| `/contact`                          | Consultation form (layout only, not sending yet), contact channels                    |
-| `/privacy`, `/terms`, `/disclaimer` | Draft legal text, to be reviewed                                                      |
+| Route                               | Purpose                                                                                                                        |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `/`                                 | Hero, trust strip, partner intro, six service cards, gains, modern CFO band, sample dashboard, five-step approach, why us, CTA |
+| `/about`                            | Story, philosophy quote, who we work with, results, qualifications, values                                                     |
+| `/services`                         | Overview: six service-area cards with key points                                                                               |
+| `/services/[slug]`                  | One page per area (static): tagline, intro, service groups, client benefit, next link                                          |
+| `/how-we-work`                      | Five-step approach, engagement models, full FAQ (`#faq`). Replaces a pricing page                                              |
+| `/contact`                          | Consultation form (layout only, not sending yet), contact channels                                                             |
+| `/privacy`, `/terms`, `/disclaimer` | Draft legal text, to be reviewed                                                                                               |
 
 Missing details (photos, contact details, career history, address) are shown as marked placeholders.
 

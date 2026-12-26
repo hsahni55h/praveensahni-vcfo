@@ -1,48 +1,45 @@
-import { faqs, featuredFaqs } from "@content/faq";
+import { dashboardLabel, dashboardTiles } from "@content/dashboard";
+import { faqs } from "@content/faq";
 import { legalPages } from "@content/legal";
 import { pageSeo } from "@content/seo";
 import { credentials, industries } from "@content/profile";
-import { serviceTracks, services } from "@content/services";
+import { findServiceArea, nextServiceArea, serviceAreaHref, serviceAreas } from "@content/services";
 import { siteConfig } from "@content/site";
 import { describe, expect, it } from "vitest";
 
 describe("content", () => {
-  it("gives every service a unique slug, a summary and two or three points", () => {
-    const slugs = services.map((service) => service.slug);
+  it("has six service areas with unique slugs and complete copy", () => {
+    expect(serviceAreas).toHaveLength(6);
+    const slugs = serviceAreas.map((area) => area.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
-    for (const service of services) {
-      expect(service.summary.length).toBeGreaterThan(10);
-      expect(service.points.length).toBeGreaterThanOrEqual(2);
-      expect(service.points.length).toBeLessThanOrEqual(3);
+    for (const area of serviceAreas) {
+      expect(area.slug).toMatch(/^[a-z0-9-]+$/);
+      expect(area.keyPoints.length).toBeGreaterThanOrEqual(3);
+      expect(area.keyPoints.length).toBeLessThanOrEqual(4);
+      expect(area.groups.length).toBeGreaterThan(0);
+      expect(area.clientBenefit.length).toBeGreaterThan(10);
     }
+    const groupIds = serviceAreas.flatMap((area) => area.groups.map((group) => group.id));
+    expect(new Set(groupIds).size).toBe(groupIds.length);
   });
 
-  it("has two service tracks, Virtual CFO first, each grouped into categories", () => {
-    expect(serviceTracks.map((track) => track.id)).toEqual(["virtual-cfo", "ca-services"]);
-    for (const track of serviceTracks) {
-      expect(track.categories.length).toBeGreaterThanOrEqual(3);
-      for (const category of track.categories) {
-        expect(category.services.length).toBeGreaterThanOrEqual(2);
-      }
-    }
-    const caCategories = serviceTracks[1].categories.map((category) => category.id);
-    expect(caCategories).toContain("subsidies");
+  it("puts every service area in the sitemap, the Services menu and the footer", () => {
+    const hrefs = serviceAreas.map(serviceAreaHref);
+    expect(hrefs.every((href) => siteConfig.routes.includes(href))).toBe(true);
+    const menu = siteConfig.nav.find((item) => item.href === "/services")?.children ?? [];
+    expect(menu.map((entry) => entry.href)).toEqual(hrefs);
+    expect(siteConfig.footer.services.map((link) => link.href)).toEqual(hrefs);
   });
 
-  it("links the Services menu to both tracks, every category and every service", () => {
-    const servicesItem = siteConfig.nav.find((item) => item.href === "/services");
-    const columns = servicesItem?.children ?? [];
-    expect(columns.map((column) => column.href)).toEqual(
-      serviceTracks.map((track) => `/services#${track.id}`),
-    );
-    const groupHrefs = columns.flatMap((column) => column.groups.map((group) => group.href));
-    const serviceHrefs = columns.flatMap((column) =>
-      column.groups.flatMap((group) => group.links.map((link) => link.href)),
-    );
-    expect(groupHrefs).toEqual(
-      serviceTracks.flatMap((track) => track.categories.map((c) => `/services#${c.id}`)),
-    );
-    expect(serviceHrefs).toEqual(services.map((service) => `/services#${service.slug}`));
+  it("links each service area to the next one, wrapping round", () => {
+    expect(nextServiceArea(serviceAreas[0])).toBe(serviceAreas[1]);
+    expect(nextServiceArea(serviceAreas[serviceAreas.length - 1])).toBe(serviceAreas[0]);
+    expect(findServiceArea("nope")).toBeUndefined();
+  });
+
+  it("keeps sample dashboard figures labelled as illustrative", () => {
+    expect(dashboardTiles).toHaveLength(8);
+    expect(dashboardLabel).toMatch(/not real client data/i);
   });
 
   it("uses internal absolute paths for navigation and routes", () => {
@@ -72,7 +69,6 @@ describe("content", () => {
   it("has profile facts and FAQs filled in", () => {
     expect(credentials.length).toBe(4);
     expect(industries.length).toBe(5);
-    expect(featuredFaqs.length).toBe(4);
-    expect(faqs.length).toBeGreaterThan(featuredFaqs.length);
+    expect(faqs.length).toBeGreaterThanOrEqual(8);
   });
 });

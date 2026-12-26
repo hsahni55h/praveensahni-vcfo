@@ -1,20 +1,12 @@
 import type { Metadata } from "next";
 import { pageSeo } from "@content/seo";
 import { pageMetadata } from "@/lib/metadata";
-import { Quote } from "lucide-react";
 import { aboutCopy } from "@content/pages";
-import {
-  aboutParagraphs,
-  personalQuote,
-  qualifications,
-  selectedResults,
-  values,
-} from "@content/profile";
+import { aboutParagraphs, qualifications, selectedResults, values } from "@content/profile";
 import { CallToAction } from "@/components/sections/CallToAction";
 import { Container } from "@/components/layout/Container";
 import { Credentials } from "@/components/sections/Credentials";
 import { Industries } from "@/components/sections/Industries";
-import { Timeline } from "@/components/sections/Timeline";
 import { PhotoPlaceholder, PlaceholderBadge } from "@/components/ui/Placeholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -33,13 +25,12 @@ export default function AboutPage() {
               description={aboutCopy.intro}
             />
             <figure className="border-accent mt-10 max-w-xl border-l-4 pl-6">
-              <Quote aria-hidden="true" className="text-accent h-7 w-7" />
-              <blockquote
-                className={personalQuote ? "text-ink mt-3 text-xl" : "text-muted mt-3 text-lg"}
-              >
-                {personalQuote ?? aboutCopy.quotePlaceholder}
+              <figcaption className="text-accent text-sm font-semibold tracking-widest uppercase">
+                {aboutCopy.philosophyLabel}
+              </figcaption>
+              <blockquote className="text-ink mt-3 text-xl leading-snug font-semibold">
+                {aboutCopy.philosophy}
               </blockquote>
-              {personalQuote ? null : <PlaceholderBadge className="mt-4" />}
             </figure>
           </div>
           <div className="mx-auto w-full max-w-sm lg:col-span-5">
@@ -51,8 +42,8 @@ export default function AboutPage() {
       <Credentials />
 
       <section className="py-20 sm:py-24">
-        <Container className="grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+        <Container>
+          <div className="max-w-3xl">
             <SectionHeading title={aboutCopy.storyTitle} />
             <div className="text-ink/90 mt-6 space-y-5 text-lg leading-relaxed">
               {aboutParagraphs.map((paragraph) => (
@@ -60,12 +51,6 @@ export default function AboutPage() {
               ))}
             </div>
             <PlaceholderBadge className="mt-6">Draft copy</PlaceholderBadge>
-          </div>
-          <div className="lg:col-span-6">
-            <SectionHeading eyebrow={aboutCopy.timeline.eyebrow} title={aboutCopy.timeline.title} />
-            <div className="mt-8">
-              <Timeline />
-            </div>
           </div>
         </Container>
       </section>
@@ -85,6 +70,21 @@ export default function AboutPage() {
       </section>
 
       <section className="py-20 sm:py-24">
+        <Container>
+          <div className="border-line bg-surface grid gap-4 rounded-2xl border p-7 sm:p-10 lg:grid-cols-12 lg:gap-10">
+            <SectionHeading
+              eyebrow={aboutCopy.whoWeWorkWith.eyebrow}
+              title={aboutCopy.whoWeWorkWith.title}
+              className="lg:col-span-5"
+            />
+            <p className="text-ink/90 self-end text-lg leading-relaxed lg:col-span-7">
+              {aboutCopy.whoWeWorkWith.text}
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-surface py-20 sm:py-24">
         <Container>
           <SectionHeading
             eyebrow={aboutCopy.qualifications.eyebrow}

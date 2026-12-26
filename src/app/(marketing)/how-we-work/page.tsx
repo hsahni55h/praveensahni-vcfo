@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageSeo } from "@content/seo";
 import { pageMetadata } from "@/lib/metadata";
 import { Check } from "lucide-react";
+import { approachSteps } from "@content/approach";
 import { afterYouGetInTouch, engagementModels, feesNote } from "@content/engagement";
 import { faqs } from "@content/faq";
 import { howWeWorkCopy } from "@content/pages";
@@ -26,7 +27,13 @@ export default function HowWeWorkPage() {
         intro={howWeWorkCopy.intro}
       />
 
-      <section className="py-20 sm:py-24">
+      <Process
+        eyebrow={howWeWorkCopy.approach.eyebrow}
+        title={howWeWorkCopy.approach.title}
+        steps={approachSteps}
+      />
+
+      <section className="bg-surface py-20 sm:py-24">
         <Container>
           <SectionHeading
             eyebrow={howWeWorkCopy.models.eyebrow}
@@ -77,7 +84,6 @@ export default function HowWeWorkPage() {
         eyebrow={howWeWorkCopy.steps.eyebrow}
         title={howWeWorkCopy.steps.title}
         steps={afterYouGetInTouch}
-        className="bg-surface py-20 sm:py-24"
       />
 
       <FaqSection
@@ -85,6 +91,7 @@ export default function HowWeWorkPage() {
         eyebrow={howWeWorkCopy.faq.eyebrow}
         title={howWeWorkCopy.faq.title}
         items={faqs}
+        className="bg-surface py-20 sm:py-24"
       />
 
       <CallToAction />

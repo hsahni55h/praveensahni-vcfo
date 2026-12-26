@@ -1,9 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { serviceAreas } from "../content/services";
 
 const pages = [
-  { path: "/", heading: /a seasoned cfo for your business/i },
+  { path: "/", heading: /beyond accounting/i },
   { path: "/services", heading: /^services$/i },
+  ...serviceAreas.map((area) => ({
+    path: `/services/${area.slug}`,
+    heading: new RegExp(`^${area.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i"),
+  })),
   { path: "/about", heading: /about praveen/i },
   { path: "/how-we-work", heading: /^how we work$/i },
   { path: "/contact", heading: /^contact$/i },
@@ -108,44 +113,40 @@ test("visitor can navigate from home to services via the header", async ({ page,
   await expect(page.getByRole("heading", { level: 1, name: /^services$/i })).toBeVisible();
 });
 
-test("Services menu leads to the subsidies category", async ({ page, isMobile }) => {
+test("Services menu lists all six areas and opens a service page", async ({ page, isMobile }) => {
+  const target = serviceAreas[4];
   await page.goto("/");
   if (isMobile) {
     await page.getByRole("button", { name: "Menu" }).click();
     const mobile = page.getByRole("navigation", { name: "Mobile" });
     await mobile.getByRole("button", { name: "Show services" }).click();
-    await mobile.getByRole("button", { name: "Show CA & Compliance Services services" }).click();
-    await mobile.getByRole("link", { name: "Government subsidies & incentives" }).click();
+    await expect(mobile.locator("#mobile-services").getByRole("link")).toHaveCount(6);
+    await mobile.getByRole("link", { name: target.title }).click();
   } else {
-    await page
-      .getByRole("navigation", { name: "Main" })
-      .getByRole("link", { name: "Services", exact: true })
-      .hover();
-    await page
-      .getByRole("navigation", { name: "Main" })
-      .getByRole("link", { name: "Government subsidies & incentives" })
-      .click();
+    const main = page.getByRole("navigation", { name: "Main" });
+    await main.getByRole("link", { name: "Services", exact: true }).hover();
+    const panel = page.locator("#services-menu");
+    // Six areas plus "All services".
+    await expect(panel.getByRole("link")).toHaveCount(7);
+    // Moving from the trigger into the panel keeps it open.
+    const link = panel.getByRole("link", { name: new RegExp(`^${target.title}`) });
+    await link.hover();
+    await link.click();
   }
-  await expect(page).toHaveURL(/\/services#subsidies$/);
-  await expect(
-    page.getByRole("heading", { level: 3, name: "Government subsidies & incentives" }),
-  ).toBeInViewport();
+  await expect(page).toHaveURL(new RegExp(`/services/${target.slug}$`));
+  await expect(page.getByRole("heading", { level: 1, name: target.title })).toBeVisible();
 });
 
-test("desktop Services menu stays open while moving into the panel and opens a service", async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(isMobile, "desktop hover menu only");
+test("home page shows the sample dashboard with its illustrative label", async ({ page }) => {
   await page.goto("/");
-  const main = page.getByRole("navigation", { name: "Main" });
-  await main.getByRole("link", { name: "Services", exact: true }).hover();
-  const gst = main.getByRole("link", { name: "GST", exact: true });
-  await expect(gst).toBeVisible();
-  await gst.hover();
-  await gst.click();
-  await expect(page).toHaveURL(/\/services#gst$/);
-  await expect(page.getByRole("heading", { level: 4, name: "GST", exact: true })).toBeInViewport();
+  await expect(page.getByTestId("dashboard-label")).toHaveText(/not real client data/i);
+  await page.getByTestId("dashboard-label").scrollIntoViewIfNeeded();
+  await expect(page.getByTestId("dashboard-label")).toBeVisible();
+});
+
+test("unknown service areas return 404", async ({ page }) => {
+  const response = await page.goto("/services/nope");
+  expect(response?.status()).toBe(404);
 });
 
 test("unknown pages show the not-found page", async ({ page }) => {

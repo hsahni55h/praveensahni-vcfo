@@ -1,9 +1,11 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { services } from "@content/services";
+import { serviceAreaHref, serviceAreas } from "@content/services";
 import { siteConfig } from "@content/site";
 import { describe, expect, it, vi } from "vitest";
 import { Header } from "@/components/layout/Header";
+
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/services" }));
 
@@ -26,24 +28,13 @@ describe("Header", () => {
     toggle.focus();
     await user.keyboard("{Enter}");
     expect(toggle).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("link", { name: "Virtual CFO & Advisory" })).toHaveAttribute(
-      "href",
-      "/services#virtual-cfo",
-    );
-    expect(screen.getByRole("link", { name: "CA & Compliance Services" })).toHaveAttribute(
-      "href",
-      "/services#ca-services",
-    );
-    expect(screen.getByRole("link", { name: "Government subsidies & incentives" })).toHaveAttribute(
-      "href",
-      "/services#subsidies",
-    );
-    for (const service of services) {
-      expect(screen.getByRole("link", { name: service.title })).toHaveAttribute(
-        "href",
-        `/services#${service.slug}`,
-      );
+    const panel = within(document.getElementById("services-menu")!);
+    for (const area of serviceAreas) {
+      expect(
+        panel.getByRole("link", { name: new RegExp(`^${escape(area.title)}`) }),
+      ).toHaveAttribute("href", serviceAreaHref(area));
     }
+    expect(panel.getByRole("link", { name: "All services" })).toHaveAttribute("href", "/services");
 
     await user.keyboard("{Escape}");
     expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -60,7 +51,7 @@ describe("Header", () => {
     );
   });
 
-  it("opens the mobile menu with a Services accordion of both tracks", async () => {
+  it("opens the mobile menu with a Services accordion of all six areas", async () => {
     const user = userEvent.setup();
     render(<Header />);
     const toggle = screen.getByRole("button", { name: "Menu" });
@@ -70,14 +61,9 @@ describe("Header", () => {
     const mobile = within(screen.getByRole("navigation", { name: "Mobile" }));
 
     await user.click(mobile.getByRole("button", { name: "Show services" }));
-    expect(mobile.getByRole("link", { name: "Virtual CFO & Advisory" })).toBeInTheDocument();
-    const caToggle = mobile.getByRole("button", { name: "Show CA & Compliance Services services" });
-    expect(caToggle).toHaveAttribute("aria-expanded", "false");
-    await user.click(caToggle);
-    expect(caToggle).toHaveAttribute("aria-expanded", "true");
-    expect(mobile.getByRole("link", { name: "EPCG licence compliance" })).toHaveAttribute(
-      "href",
-      "/services#epcg",
+    const list = within(document.getElementById("mobile-services")!);
+    expect(list.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(
+      serviceAreas.map(serviceAreaHref),
     );
   });
 
